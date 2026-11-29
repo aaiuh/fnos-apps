@@ -30,3 +30,8 @@ aaiuh/fnos-nginx-conf!release https://raw.githubusercontent.com/aaiuh/fnos-nginx
 # 因此包仅 110 MB 且 x86_64 与 arm64 通用（资产名带 _all）。仓库不带 fnpack.json，
 # 用 !release 直读 Release 资产。
 iranee/fnos-hermes-agent!release https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main/ICON_256.PNG AI赋能
+
+# yujian0815/fnmedia-ext：飞牛影视在线扩展（豆瓣榜单四库 + 资源站分类四库 + 原生搜索聚合）。
+# 仓库根目录没有 fnpack.json，只发 Release，因此用 !release 直读 .fpk 资产（版本由资产名识别）；
+# 图标取自该仓库 packaging/fpk/app/ui/images/icon_256.png。
+yujian0815/fnmedia-ext!release https://raw.githubusercontent.com/yujian0815/fnmedia-ext/main/packaging/fpk/app/ui/images/icon_256.png 影音娱乐

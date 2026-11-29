@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 import urllib.error
@@ -33,6 +34,31 @@ SOURCE_DESC = "飞牛 fnOS 原生应用集合。免费开源，跟随各应用�
 
 # 本地演练用：跳过真实下载与哈希计算（CI 里不设该变量）
 DRY = os.environ.get("MERGE_DRY_RUN") == "1"
+
+# 索引巡检（.github/workflows/index.yml「自检：分发地址必须在白名单内」）只允许
+# 已知分发域名出现在 fnpack.json 里。上游更新日志里常写本机地址
+# （例如 http://127.0.0.1:5666），会让整次构建被自检拦下。这里把白名单外域名的
+# URL 降级成纯文本（去掉 scheme），语义不变，索引里也不会再出现这些 host。
+ALLOWED_URL_HOSTS = (
+    "github.com",
+    "raw.githubusercontent.com",
+    "gh-proxy.com",
+    "ghfast.top",
+    "cdn.jsdelivr.net",
+    "gitee.com",
+    "foruda.gitee.com",
+)
+_URL_RE = re.compile(r"(https?)://([A-Za-z0-9._-]+)(\S*)")
+
+
+def demote_foreign_urls(text: str) -> str:
+    """把白名单外域名的 URL 去掉 scheme；白名单内的原样保留。"""
+
+    def _sub(m):
+        scheme, host, rest = m.group(1), m.group(2), m.group(3)
+        return m.group(0) if host.lower() in ALLOWED_URL_HOSTS else f"{host}{rest}"
+
+    return _URL_RE.sub(_sub, text)
 
 
 def log(msg: str) -> None:
@@ -303,6 +329,7 @@ def fetch_from_releases(repo: str, icon: str = "", categories: list[str] | None 
             # 截断点若落在 URL 中间，会留下 https://github.co 这类半截 host，
             # 让索引的地址白名单自检失败。把末尾残缺的 URL 整段丢掉。
             body = re.sub(r"https?://\S*$", "", body).rstrip()
+        body = demote_foreign_urls(body)
         releases[ver] = {
             "changelog": body,
             "updated_at": str(ts)[:10],

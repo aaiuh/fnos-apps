@@ -24,12 +24,6 @@ TencentCloud/Octop!release:Octop-fnos-native https://raw.githubusercontent.com/a
 # 版本自动识别。
 aaiuh/fnos-nginx-conf!release https://raw.githubusercontent.com/aaiuh/fnos-nginx-conf/main/ICON_256.PNG 系统工具
 
-# iranee/fnos-hermes-agent：Nous 官方 Hermes Agent 的飞牛原生封装，appname 为
-# hermes-agent（与 Studio 的 Hermes 完全隔离，程序/数据/端口/账号均不重叠，可并存）。
-# 内核固定上游稳定 tag v0.23.2，Python 3.14 与 uv 由安装向导从国内镜像联网获取，
-# 因此包仅 110 MB 且 x86_64 与 arm64 通用（资产名带 _all）。仓库不带 fnpack.json，
-# 用 !release 直读 Release 资产。
-iranee/fnos-hermes-agent!release https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main/ICON_256.PNG AI赋能
 
 # yujian0815/fnmedia-ext：飞牛影视在线扩展（豆瓣榜单四库 + 资源站分类四库 + 原生搜索聚合）。
 # 仓库根目录没有 fnpack.json，只发 Release，因此用 !release 直读 .fpk 资产（版本由资产名识别）；

@@ -497,6 +497,18 @@
       "is_docker": false,
       "service_port": "7863",
       "releases": {
+        "2.15.0-1": {
+          "changelog": "自动构建于上游 v2.15.0 (rockswang/wild-work releases)。下载 wildwork-2.15.0-1.fpk 在飞牛 fnOS 应用中心手动安装。",
+          "updated_at": "2026-12-02",
+          "os_min_version": "1.1.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.15.0/wildwork-2.15.0-1.fpk",
+              "sha256": "8c149916266f2205f3e9985ed2a7849f29147b9c9ce80f9d2e9af35e6b8d9139",
+              "size": 13162610
+            }
+          }
+        },
         "2.14.1-1": {
           "changelog": "自动构建于上游 v2.14.1 (rockswang/wild-work releases)。下载 wildwork-2.14.1-1.fpk 在飞牛 fnOS 应用中心手动安装。",
           "updated_at": "2026-12-01",
@@ -518,18 +530,6 @@
               "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.14.0/wildwork-2.14.0-1.fpk",
               "sha256": "87f779d3ca321d402f5c7a30b7fa5b498ed0e5c9945b44670c3973763b39a029",
               "size": 13032551
-            }
-          }
-        },
-        "2.13.1-1": {
-          "changelog": "自动构建于上游 v2.13.1 (rockswang/wild-work releases)。下载 wildwork-2.13.1-1.fpk 在飞牛 fnOS 应用中心手动安装。",
-          "updated_at": "2026-11-25",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.13.1/wildwork-2.13.1-1.fpk",
-              "sha256": "526694d10ec051f0afd29423edff71c4fa4749d36b7d4987d0dbf4e425957823",
-              "size": 13028537
             }
           }
         }

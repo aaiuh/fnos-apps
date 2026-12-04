@@ -89,18 +89,6 @@
       "is_docker": false,
       "service_port": "8888",
       "releases": {
-        "1.0.0-20": {
-          "changelog": "应用设置里的「资源占用」现在真的能改了：提交的核数会写入运行配置，重启后生效（之前这个回调是空壳，改了不生效）。安装与升级继续复用运行时，不再重下 630 MB；下载前自动测速挑最快镜像。",
-          "updated_at": "2026-10-20",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.0.0-20/Hindsight-1.0.0-20-x86.fpk",
-              "sha256": "d21a7ead2eb1e15f0030416c93e891090c5d8c7d64fb50be33a53bbd6eb8583b",
-              "size": 73833
-            }
-          }
-        },
         "1.0.0-21": {
           "changelog": "升级现在会复用现有运行时，不再重下 660 MB —— 之前暂存了却没被移回，因为 FnDepot 的升级流程不调用 upgrade_callback。修复后整个升级一两分钟完成。另外应用设置里的「资源占用」可以真正改 CPU 核数，重启生效。",
           "updated_at": "2026-10-20",
@@ -206,6 +194,18 @@
               "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-1/Hindsight-1.3.1-1-x86.fpk",
               "sha256": "83fcabca851da044725187b85c0e2191d87d77cdb96300c64e8617f5be1ea0ad",
               "size": 72197
+            }
+          }
+        },
+        "1.3.1-2": {
+          "changelog": "跟随上游 Hindsight 1.3.1-2。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
+          "updated_at": "2026-12-04",
+          "os_min_version": "1.1.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-2/Hindsight-1.3.1-2-x86.fpk",
+              "sha256": "b9020f239ba328895a251559356bbfb75dc328149c5aebb837c7e69a5ad00702",
+              "size": 72434
             }
           }
         }

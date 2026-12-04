@@ -89,42 +89,6 @@
       "is_docker": false,
       "service_port": "8888",
       "releases": {
-        "1.0.0-21": {
-          "changelog": "升级现在会复用现有运行时，不再重下 660 MB —— 之前暂存了却没被移回，因为 FnDepot 的升级流程不调用 upgrade_callback。修复后整个升级一两分钟完成。另外应用设置里的「资源占用」可以真正改 CPU 核数，重启生效。",
-          "updated_at": "2026-10-20",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.0.0-21/Hindsight-1.0.0-21-x86.fpk",
-              "sha256": "6b6629383b2d05ed3be8facaa9d6b082608812f8485ddac63e4e9850e6de77ad",
-              "size": 73783
-            }
-          }
-        },
-        "1.0.0-22": {
-          "changelog": "跟随上游 Hindsight 1.0.0-22。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
-          "updated_at": "2026-10-22",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.0.0-22/Hindsight-1.0.0-22-x86.fpk",
-              "sha256": "ecaa93b2d276183f7b22a8830d49463dab3b44d0da8c9c71e5aa22ce191f10f6",
-              "size": 71086
-            }
-          }
-        },
-        "1.1.0": {
-          "changelog": "跟随上游 Hindsight 1.1.0。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
-          "updated_at": "2026-10-25",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.1.0/Hindsight-1.1.0-x86.fpk",
-              "sha256": "2d8471031600c467041c3635bb43c8ece0d26afb3c75f3314084233f3cb67519",
-              "size": 71448
-            }
-          }
-        },
         "1.2.0": {
           "changelog": "跟随上游 Hindsight 1.2.0。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
           "updated_at": "2026-11-08",
@@ -208,6 +172,57 @@
               "size": 72434
             }
           }
+        },
+        "1.3.1-3": {
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-3/Hindsight-1.3.1-3-arm.fpk",
+              "sha256": "ed2f8fee1be68e93557c12e84d1e8e9c36b4c7a58e3cf8890c9f87e40cb7d74b",
+              "size": 72690
+            },
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-3/Hindsight-1.3.1-3-x86.fpk",
+              "sha256": "474cc1e62d75b34b5ac1ffb32b45d1d2e41e625b18432d27aacf1c1f9a77d199",
+              "size": 72983
+            }
+          },
+          "updated_at": "2026-12-04",
+          "os_min_version": "1.1.0",
+          "changelog": "跟随上游 Hindsight 1.3.1-3。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
+        },
+        "1.3.1-4": {
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-4/Hindsight-1.3.1-4-arm.fpk",
+              "sha256": "f31de58172f154efea6f099cb71ff607e812d783858cd843310132e0aa767b34",
+              "size": 72659
+            },
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-4/Hindsight-1.3.1-4-x86.fpk",
+              "sha256": "3e13f00e87b718ebe0ccca583cd0087363657cfd7c6810fe38f571c97eb323dd",
+              "size": 72974
+            }
+          },
+          "updated_at": "2026-12-04",
+          "os_min_version": "1.1.0",
+          "changelog": "跟随上游 Hindsight 1.3.1-4。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
+        },
+        "1.3.1-5": {
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-5/Hindsight-1.3.1-5-arm.fpk",
+              "sha256": "8ff51f3b4f06ccb223e8b72d9a1a583f000d0b4fdec603f8dfe5b4b6078a7b02",
+              "size": 66135
+            },
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-5/Hindsight-1.3.1-5-x86.fpk",
+              "sha256": "f5a26c14a2f0c391ede2139e70ce9cdceb52c9fca02fab5bde11067f4f374015",
+              "size": 66131
+            }
+          },
+          "updated_at": "2026-12-04",
+          "os_min_version": "1.1.0",
+          "changelog": "跟随上游 Hindsight 1.3.1-5。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
         }
       }
     },
@@ -346,6 +361,23 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "0.23.6-10": {
+          "changelog": "- 内置官方 Hermes 0.23.6，同步更新 WebApp、Dashboard 和 TUI。\r\n- 热备份时遇到正在写入或刚被删除的文件，不再整份失败。变化的小文件会重读，消失的文件跳过并计数。\r\n- 普通备份期间服务照常运行，模型、通讯、代理、外部访问和服务按钮不再变灰，更新通道也可以切换。同时发起的备份、恢复、删除和内核修改仍会被拦下；备份中断后不再留下服务暂停。\r\n- 备份期间可以查看已有备份的内容。备份开始和结束会写入 Monitor 日志，结束时记录本次备份大小。\r\n- Gateway、Dashboard、WebApp 的默认端口 8642、9119、9120 被占用时，自动改用 28642、29119、29120 起的空闲端口，之后沿用上次成功的端口。\r\n- 换号后面板和 Monitor 日志会提示新端口，开了外部访问的设备请按面板显示的新地址连接。\r\n\r\n### 小屏幕设备上使用 WebApp 新主题版本\r\n\r\n- 点「新建会话」后，会话侧栏自动收起，不再盖住输入框。\r\n- 换过模型后，单击对话输入框就能输入，不用再双击。\r\n- 点「需要审批」跳转后，审批卡片不再被输入框盖住。\r\n- 智能体「打开屏幕」页不再提供「安装到主机」，这项安装会改动飞牛系统的软件包。\r\n- 内核带新外观时，模型菜单、附件菜单、对话框和文件栏已按手机屏幕适配。官方 0.23.6 没有新外观。\r\n\r\n- 改为直接热备份应用私有数据，不停止 Gateway；备份包含运行日志，仍排除源码、运行环境、缓存及内部保护文件。\r\n- Hermes 可通过 `hermes fnos-backup create --yes --keep N --wait` 创建备份、指定保留份数并等待结果，也可查询状态和列表。默认不删除旧备份；新备份校验成功后才清理可信普通备份，旧格式、保险及未知备份不清理。\r\n\r\n\r\n### 更新\r\n\r\n- 随包 fnos-cli 技能升级至 0.7.0。\r\n\r\n安装包：x86_64（Intel/AMD）与 ARM（aarch64）设备通用同一个包，两种包型均为 platform=all。\r\n\r\n- 完整版 `fnos-hermes-agent_v0.23.6-10_all.fpk`：内置 Hermes 内核 v0.23.6、WebApp、Dashboard 和 TUI，适用于首次安装、重装及升级。\r\n- 仅应用升级包 `fnos-hermes-agent_v0.23.6-10_upgrade_all.fpk`：仅排除 Hermes 源码，TUI、私有库、面板及其余资源完整保留；不设旧应用版本门槛，升级时保留设备上的现有内核。运行 Hermes 仍需可用的源码和运行环境，首次安装请选择完整版。\r\n\r\n运行环境在安装时联网下载。备份与恢复仅支持官方 Hermes 0.23.5 及以上；现有内核低于该版本时，请先到更新页升级内核。安装前请校验对应的 SHA256 文件。",
+          "updated_at": "2026-12-04",
+          "os_min_version": "1.1.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.6-10/fnos-hermes-agent_v0.23.6-10_all.fpk",
+              "sha256": "e435115bfe7397f3bc8eb93ba109effbb2555fab97a5aebc6dffce0c1a963e39",
+              "size": 119639868
+            },
+            "arm": {
+              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.6-10/fnos-hermes-agent_v0.23.6-10_all.fpk",
+              "sha256": "e435115bfe7397f3bc8eb93ba109effbb2555fab97a5aebc6dffce0c1a963e39",
+              "size": 119639868
+            }
+          }
+        },
         "0.23.5-02": {
           "changelog": "### 备份与恢复\r\n\r\n- 改为直接热备份应用私有数据，不停止 Gateway；备份包含运行日志，仍排除源码、运行环境、缓存及内部保护文件。\r\n- Hermes 可通过 `hermes fnos-backup create --yes --keep N --wait` 创建备份、指定保留份数并等待结果，也可查询状态和列表。默认不删除旧备份；新备份校验成功后才清理可信普通备份，旧格式、保险及未知备份不清理。\r\n- 恢复先过滤源码和运行环境等保护内容，再保留当前数据库及保险备份；不同内核版本的备份会提示版本差异，恢复不切换内核，失败仍保持暂停。\r\n\r\n### 更新\r\n\r\n- 随包 fnos-cli 技能升级至 0.7.0。\r\n\r\n安装包：x86_64（Intel/AMD）与 ARM（aarch64）设备通用同一个包，两种包型均为 platform=all。\r\n\r\n- 完整版 `fnos-hermes-agent_v0.23.5-02_all.fpk`：内置 Hermes 内核 v0.23.5、WebApp、Dashboard 和 TUI，适用于首次安装、重装及升级。\r\n- 仅应用升级包 `fnos-hermes-agent_v0.23.5-02_upgrade_all.fpk`：仅排除 Hermes 源码，TUI、私有库、面板及其余资源完整保留；不设旧应用版本门槛，升级时保留设备上的现有内核。运行 Hermes 仍需可用的源码和运行环境，首次安装请选择完整版。\r\n\r\n运行环境在安装时联网下载。备份与恢复仅支持官方 Hermes 0.23.5；现有内核不是该版本时，请先到更新页升级内核。安装前请校验对应的 SHA256 文件。",
           "updated_at": "2026-12-03",
@@ -377,23 +409,6 @@
               "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.5-01/fnos-hermes-agent_v0.23.5-01_all.fpk",
               "sha256": "cbdd1c212c1bf3bedfcec1eb532295d7c19e2bd572f540da7f136ceba0d1f4b3",
               "size": 118772532
-            }
-          }
-        },
-        "0.23.2-08": {
-          "changelog": "# 更新日志\r\n\r\n## 0.23.2-08（2026-11-21）\r\n- Hermes 内核升级至 0.23.2。\r\n- 新增 Hermes 更新技能：询问 Hermes Agent 或本应用的更新时，会对比版本和随包文件差异，并给出升级建议。\r\n- 插件管理页面的搜索框、按钮和分类文字在小屏上错位。\r\n- 横屏时插件列表无法完整浏览。\r\n- 新建对话发送 `/goal` 等命令后没有内容。\r\n- 发送失败或切换会话后，草稿和附件丢失或恢复到错误会话。\r\n- 手机版模型与设置选项难以点选，部分弹窗和短屏文字遮挡输入框。\r\n- 页面缩放被误判为键盘弹出，导致对话区域高度异常。\r\n- 安装、升级预检误判相似目录，以及进程信息短暂不可读导致的安装失败。\r\n- 手机版模型弹窗和搜索框透明、编辑模型不便点击。",
-          "updated_at": "2026-11-21",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.2-08/fnos-hermes-agent_v0.23.2-08_all.fpk",
-              "sha256": "f8bebcf1e5f5b4f776b61c18a4ccc20aa70815a9b99b51e3192a3af2fb84dbb4",
-              "size": 115994828
-            },
-            "arm": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.2-08/fnos-hermes-agent_v0.23.2-08_all.fpk",
-              "sha256": "f8bebcf1e5f5b4f776b61c18a4ccc20aa70815a9b99b51e3192a3af2fb84dbb4",
-              "size": 115994828
             }
           }
         }
@@ -497,6 +512,18 @@
       "is_docker": false,
       "service_port": "7863",
       "releases": {
+        "2.15.1-1": {
+          "changelog": "自动构建于上游 v2.15.1 (rockswang/wild-work releases)。下载 wildwork-2.15.1-1.fpk 在飞牛 fnOS 应用中心手动安装。",
+          "updated_at": "2026-12-04",
+          "os_min_version": "1.1.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.15.1/wildwork-2.15.1-1.fpk",
+              "sha256": "075a40092cc07c2386dc7048666c33bdf2c6af319c376d50d5925140dead6dad",
+              "size": 13158572
+            }
+          }
+        },
         "2.15.0-1": {
           "changelog": "自动构建于上游 v2.15.0 (rockswang/wild-work releases)。下载 wildwork-2.15.0-1.fpk 在飞牛 fnOS 应用中心手动安装。",
           "updated_at": "2026-12-02",
@@ -518,18 +545,6 @@
               "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.14.1/wildwork-2.14.1-1.fpk",
               "sha256": "898eb1b0b5dcd32bac2b89e3f7809579440f87bb49abdf8a844c17d5d8431856",
               "size": 13040494
-            }
-          }
-        },
-        "2.14.0-1": {
-          "changelog": "自动构建于上游 v2.14.0 (rockswang/wild-work releases)。下载 wildwork-2.14.0-1.fpk 在飞牛 fnOS 应用中心手动安装。",
-          "updated_at": "2026-11-28",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.14.0/wildwork-2.14.0-1.fpk",
-              "sha256": "87f779d3ca321d402f5c7a30b7fa5b498ed0e5c9945b44670c3973763b39a029",
-              "size": 13032551
             }
           }
         }

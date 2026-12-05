@@ -88,18 +88,6 @@
       "install_type": "",
       "is_docker": false,
       "releases": {
-        "1.3.1": {
-          "changelog": "跟随上游 Hindsight 1.3.1。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1/Hindsight-1.3.1-x86.fpk",
-              "sha256": "012a3db3b7648f0ba69fd9010d53ef29f72ec10adbebc7c65c4ba9373be61540",
-              "size": 73177
-            }
-          }
-        },
         "1.3.1-1": {
           "changelog": "跟随上游 Hindsight 1.3.1-1。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
           "updated_at": "2026-12-04",
@@ -242,6 +230,23 @@
           "updated_at": "2026-12-05",
           "os_min_version": "1.1.0",
           "changelog": "跟随上游 Hindsight 1.3.1-11。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
+        },
+        "1.3.1-12": {
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-12/Hindsight-1.3.1-12-arm.fpk",
+              "sha256": "50b44d6f0c0e42a8e4391a4e170ff4e04b6856eddada3b0d81e064c78f8c60c6",
+              "size": 69834
+            },
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-12/Hindsight-1.3.1-12-x86.fpk",
+              "sha256": "c6df49bd49ab206a2f1b831d3c3fea5b6abc1258e755ac5067637362d17559ab",
+              "size": 69834
+            }
+          },
+          "updated_at": "2026-12-05",
+          "os_min_version": "1.1.0",
+          "changelog": "跟随上游 Hindsight 1.3.1-12。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
         }
       }
     },
@@ -267,27 +272,39 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
-        "1.4.2": {
-          "changelog": "# fnmedia-ext 1.4.2 正式版更新内容\n\n本次正式版汇总 1.4.1 之后 beta.27–beta.32 的改进，重点是小雅/网盘指定线路稳定性、Guard 原生引擎与订阅、管理台信息架构、海报墙与搜索提速。v0.2.42 秒播基线、选线与竞速语义保持不变。\n\n## 播放与线路\n\n- 修复 Web 小雅长片 HLS 播放几秒后永久 loading：xyhls 清单在独立编码的分片之间补 `#EXT-X-DISCONTINUITY`，避免 hls.js 把后续分片压到同一时间轴、MSE 缓冲始终只有 6 秒。《疯狂的麦克斯2》实测连续播放 65 秒、零错误、缓冲 96 秒，seek 正常。\n- 小雅线路只在确实有资源时展示：出卡前做一次 ≤1 秒的静态索引同名同年预检，无资源不再出现必失败的「小雅资源」卡；正结果缓存 10 分钟，无资源/超时缓存 60 秒；负缓存 5 分钟内不重复出卡。\n- 小雅片名匹配兼容版本后缀与缺失年份：先按原片名，再去掉「国语/粤语/4K」等尾缀重试；本地年份为空时仅在候选年份唯一时接受；二级线路目录/冷启动 store 无 brief 时用 folders 快照兜底，已出卡不再 404。\n- 小雅无此片/缺集时返回 404 `reason=not_found` 与明确提示「小雅无此片或缺少该分集，请换线路或重新打开线路列表」，不再返回笼统的「小雅文件或集号无效」触发 iOS「影视服务出错了」。\n- 指定线路播放一致性：二级线路墙固定点选后默认关闭线路竞速；`hls_preset` 不再用历史冠军线覆盖显式点选；固定线路探活失败只标记坏线，不静默换线；`direct` 回跳 `preset` 不再注入 `auto=1`。\n- 旧线路墙卡按 catalog brief 恢复同一线路与 Referer，store 重建后不再 410 或首片 403。\n- 社区 CMS 兼容层：非标准字段别名与 GBK 响应统一归一；独立媒体库详情按需加载，线路墙首屏不再为全量详情白付预算。\n- 播放清单：冠军缓存有界淘汰、残缺重建不降级既有冠军、紧凑分片统一剥壳（非仅 iOS）。\n\n## Guard 原生引擎与订阅\n\n- 支持订阅自带 spider jar：站点 api 为 `csp_*Guard` 且用户显式导入时下载，校验 SHA-256/ZIP 后内容寻址存入 `state/guard-engine/subs`；search/detail/play 全链路透传 jar 与受控类名 allowlist。\n- 订阅导入逐站点报告：网盘/需登录态、无原生适配层、jar 未声明/被禁用/校验失败、探测无内容分别给出原因；探测通过才登记。\n- Guard 原生订阅源按「订阅 + 站点」独立登记，不同订阅的同名站点不再互相覆盖；就绪判定改为检查订阅自带 jar，不再被旧「安卓运行时已移除」规则误标为不可用。\n- 管理台「Guard 原生灰度」支持 TVBox 订阅导入、逐站结果、已校验 jar 列表、启用/移除；移除 jar 自动停用绑定源。\n- Guard 交互登录：持久化 Chromium profile，支持打开登录页、实时截图、坐标点击、输入账号/验证码/扫码后回车提交、刷新与保存 Cookie；登录入口按资源站行内打开，Cookie 只写入该站 profile。\n- 修复 Chromium 被强制结束留下过期 `DevToolsActivePort` 导致下次登录启动失败；修复中文临时目录下浏览器启动即 SIGTRAP。\n- Guard 通用 jar 不再强制 `ftyguard_v8.so`，带 `classes.dex` 的 Spider 可走 DexClassLoader/URLClassLoader；Guard DASH 源自动选最高分辨率并流复制转 HLS，不重编码。\n- Guard WebView JS 桥：补齐 `addJavascriptInterface`/`evaluateJavascript`/`loadUrl(\"javascript:\")`/`loadData`/`postUrl`，页面 JS 与 Java 对象双向调用；CookieManager 与 Spider OkHttp Cookie 双向同步。\n- 远程 Python 蜘蛛源：订阅内 `type=3` 且 api 为 `.py` 的站点经隔离子进程探测 `base.spider.Spider` 契约后登记，搜索/详情/播放全链路接入；内置 Crypto、pyquery、requests multipart 垫片，不新增安装包。\n- 订阅源管理：记录订阅线路快照，可改名、改刷新天数、立即更新、删除单条订阅并连带清理其导入的线路。\n\n## 管理台\n\n- 信息架构重归纳：侧栏改为「总览 / 内容（媒体库、网盘与小雅）/ 片源与解析（资源站、订阅与解析）/ 播放与搜索 / 系统（网络与代理、访问与权限、数据与维护、关于与更新）」。\n- 影视元数据从「关于与更新」移入媒体库；小雅分类库开关从媒体库移入网盘与小雅的 ④ 小雅对接；Guard 原生解析引擎与 jar 订阅从资源站移入订阅与解析；子账号观看权限拆为独立「访问与权限」页。\n- 资源站页把资源站列表置顶，质量策略/权重/健康画像随后，红果内置源部署移到最后；移动端更多菜单补「访问与权限」。\n- 实时播放诊断：当前播放会话按线路归集整段请求日志（最多 400 条事件、40 条错误），显示当前线路并逐条列出时间/状态/线路/环节/来源/详情；复制诊断也带线路与整段日志。\n- 资源站与订阅源体验：资源站列表支持搜索、启用状态/类型筛选、每页 20/50/100/全部与批量启停，表头吸顶；质量权重支持源搜索与展开全部；订阅源管理改为可折叠分组、线路按格式分组、支持搜索/筛选/仅看可用。\n- 一键检测与批量清理：资源站检测后可「清除失效（N）」（内置源仅隐藏）；订阅检测只读校验地址（15s 超时、并发 1–6），可批量删除失效订阅并连带清理线路。\n- 管理台写操作不再要求同域登录影视 Web 的管理员账号；播放器接口仍沿用各自用户身份与权限逻辑。\n\n## 媒体库、分类与搜索\n\n- 修复新版管理台「媒体库」热门/海量库卡片空白：`/v/api/ext/libs` 为榜单/海量库行补 `group`，前端在旧数据只有 `kind`/`key` 时回退分组。\n- 分类目录下钻不再无限套娃：下钻判定改用 `parent_guid`，热门库同修。\n- 片名归一时剥离「国语/粤语/中字/4K/蓝光/完整版」等尾部标记，同一部片跨站不再被拆成多组；季集与剧场版等真实差异保留，年份仍为独立合并键。\n- 二级分类过滤资源站把「电影/综艺/动漫」父级当叶子返回的占位分类；补全繁简与同义归一（大陆剧→国产剧、韓劇/日劇/美劇、紀錄片等）；空分类一次即隐藏，非空立即恢复。\n- 搜索列表的官方库转发与在线片库检索改为并行，冷搜索等待从串行叠加降为两者较大值；6s 超时 + 4s 重试与失败降级语义不变。\n\n## 性能与稳定性\n\n- 海报角标与 16:9 播放历史横幅改为一次解码内「先裁切、再画角标、一次编码」，放入独立 2 线程池，不占用 httpx 回源共用的 asyncio 默认线程池；20 张竖图两遍装饰实测 76.9ms→51.0ms。\n- 线路墙分档等待按请求起点全局记账（4s 总预算），消除 ensure join 与分档串行双花的最坏 8s 路径。\n- 分类密集快照深度 44→200（约前 9 页，有界），冷重启后深页浏览秒回，不新增上游请求。\n- 配置/订阅状态原子落盘（临时文件 + fsync + replace），损坏时自动备份；阿里令牌刷新串行化。\n- 更新器加固：包名白名单、私有工作目录、拒绝符号链接、安装 600s 看门狗。\n- 后台任务统一强引用保活（30 处），修复裸 `create_task` 被 GC 回收导致请求挂死、预热/海报循环静默停摆。\n- 修复 dm84 资源站搜索/详情缺 asyncio 导入被吞成空结果、小雅同名多版本择优缺 catvod 导入导致恒选首组。\n\n## 广告过滤\n\n- 后台 SPS 分片指纹扫描：首次起播后识别重新编码拼接的广告切片，同一清单再次请求时零网络切除，保留 KEY/MAP，不影响起播、首片验活与竞速/选线；扫描并发 1、单轮 6s 预算。\n- 无 `DISCONTINUITY` 的单块清单改为逐分片指纹扫描，仅在连续 2 个以上分片偏离正文指纹时切除；探测失败按 5 分钟短 TTL 重试。\n- 结构启发式：SSAI 三明治、分片编号三明治、被 DIS 包裹的孤立短块、多信号组合；删除超 30% 分片或 25% 时长整份放弃，重建失败回退原文；全部只读清单文本，不发网络请求。\n\n## 验证\n\n- 全量回归与既有基线逐项一致（无新增失败），公开源码剥离与编译检查通过，生产部署验收通过；v0.2.42 播放基线回归保持不变。\n- 统一安装包保留全部非安卓能力，不含 Guard 引擎、个人源、账号凭据或运行态。\n\n## 安装包签名\n\n- 本版 FPK 已使用飞牛开发者证书 `dev_9fd75432e4` 签名（SHA-256 指纹 `6D:6D:67:28:33:29:80:1A:A1:6E:D7:DF:00:2B:C4:A5:DF:77:74:35:AE:6C:3A:6C:64:36:DE:28:36:76:07:97`），包内包含 `META-INF/si",
+        "1.4.5": {
+          "changelog": "# fnmedia-ext v1.4.5\n\n## Guard 登录\n- 每个 Guard 资源站可保存自己的网页登录页 URL，重开登录弹窗自动回填；支持清除，仅 Guard 原生源可写。\n- 保存 Cookie 时按过期时间、domain、path、secure 过滤，播放请求只带仍然有效的登录态。\n- 拒绝非法 Cookie 名值（CR/LF/分号），Cookie 文件权限 0600。\n- 未取得有效 Cookie 时保留原有登录态，不再清空；管理台反馈准确。\n- 同一站点重复打开复用现有 Chromium 会话，避免会话累积。\n\n## 验证\n- 新增 6 项 Guard 登录 Cookie / 登录页 URL 回归。\n- 全量测试、公开源码剥离与 v0.2.42 播放基准回归。\n- 未触碰 v0.2.42 秒播 / 选线 / 竞速 / 清单 / 分片语义。",
           "updated_at": "2026-12-05",
           "os_min_version": "1.2.0",
           "packages": {
             "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.2/fnmedia-ext-1.4.2-full.fpk",
-              "sha256": "9856cb3faca6989411d452d3336399fecab165cfd14e913353e2d58c9cddfe37",
-              "size": 28422420
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.5/fnmedia-ext-1.4.5-full.fpk",
+              "sha256": "3b54eaad44e8b2cfdc0361d8d1ebb6e620b3fc7c2e30eda68b3ac1935a325e9c",
+              "size": 28849197
             }
           }
         },
-        "1.4.1": {
-          "changelog": "# fnmedia-ext 1.4.1 正式版更新内容\n\n## 指定线路播放闭环（小雅 / 网盘 / 盘搜）\n- 二级目录墙指定线路播放全程不竞速：固定线路/手动卡不带 auto=1，续播与选集菜单保留所选线路。\n- 小雅冷启动 410 修复：媒体映射缺失时按 store/持久绑定现场恢复；brief 缺失兜底（folders 快照），杜绝幻影卡回退 CMS。\n- 小雅电视剧选集（Episode 形状）与自动连播：真实片长回填（relay/本地 ffprobe/源探测缓存）、整剧媒体登记、基础季 guid 锁线。\n- 小雅 CDN 连接韧性：建连重试 + 探测失败回退 httpx 直抓头部，兼容版本 302 直链不受 CONNECT 重置影响。\n- 盘搜（PanSou）出画修复：转存死锁占位根因消除、媒体映射持久化（重启可恢复）、iOS 进度回写不再误跳过。\n- 网盘 302 原画直连：阿里/UC 签名直链免 Cookie；夸克 CDN 强制 Cookie 为平台硬约束，保留服务端中转（Web 206 Range）。\n\n## 媒体库与分类\n- 在线媒体库三级目录：库 → 视频分类（库内二级目录，Web/App 同形状）→ 资源 → 线路墙；一级不再平铺未分类资源。\n- 分类跨源归一（保守同义词表）；「在一级目录显示伦理片分类」管理台开关默认关，涉未成年/非自愿硬红线永久屏蔽。\n- 分类资源首屏提速：密集缓冲快照持久化、跨源并发翻页、路由重建后后台预热；实测未访问分类首屏 1.5~2.1s → 0.02s。\n- 独立媒体库（红果短剧 Web 容器）：库根启动预热秒回；线路墙冷开 4~10s → 0.01~0.84s（独立源片不再为凑 CMS 线数白等预算）。\n- 修复 Web 首页「网络异常」（getData 形状识别 + 分类卡字段对齐）、Web 点分类跳首页（入口详情 Directory 形状）。\n\n## 红果短剧一键部署\n- 部署/健康/安全更新链路修复：独立媒体库建库判定不再误判空库；更新 job 建库等待失败根因消除。\n- 播放详情/选集/自动连播修复：brief 检索覆盖独立库窗口缓存（play/info 不再 5000）。\n\n## 管理台\n- 小雅接入保存即只读自检（登录/免登录 guest），接入状态与入墙就绪真实反映；免登录密码可空。\n- 扩展写操作 403 登录桥：未同域登录影视时横幅引导一键登录并自动重试。\n- 阿里开放平台扫码授权状态正确刷新（内置应用 token 识别、轮询窗口 120s、网页凭据不冲掉开放平台凭据）。\n- 网盘页原生 UI（夸克/UC/阿里登录与状态）。\n\n## 线路墙与稳定性\n- 墙分档等待与多线首响、空壳快照不提交、预算只花一次、墓碑归属全配置源；源全失败刷新不再抹掉既有分类。\n- store 落盘竞态修复（flush 锁、close join writer、快照异常恢复）；验收状态隔离（FNM_STATE_DIR）。\n- 公开构建剥离门禁加固：未定义全局/残留扫描/内部 QA 文件剥离。\n\n## 验证\n- 全量 1380 项测试：44 失败 + 5 错误均为在途 WIP/环境基线，本版本零新增；播放基线 v0.2.42 秒播不变。\n- 公开剥离残留扫描通过 + 编译通过；Web/App/iOS 真机闭环确认。",
-          "updated_at": "2026-11-30",
+        "1.4.4": {
+          "changelog": "# fnmedia-ext v1.4.4\n\n正式版：媒体库与线路墙提速 / 网盘健壮性\n\n## 媒体库与线路墙\n- 分类首屏对第 1 张线路卡做有界预绑定；首轮只拿到 provisional 时后台自动补一轮，complete 后不再无意义重扫。\n- 线路墙 Quick-LKG：已有 2 条以上真实线路且源版本过期、后台补全中或仍为 provisional 时，立即返回已有线路墙并在后台继续补全；complete 且已有 3 条以上同样秒回，同时后台 force 刷新。\n- complete 的短墙不再误标 partial；独立库首屏预绑定从 8 部降为 2 部，减少多路全源聚合争抢事件循环。\n- 分类第 2 页在首屏后延迟 1 秒预取；小雅静态索引预检与补线等待并行。\n- 实测：停留 7 秒后首卡线路墙 0.12–0.2 秒，热墙 47–127 毫秒，分类第 2 页约 9 毫秒，媒体库根节点 8–616 毫秒。\n\n## 网盘\n- 百度网盘：修正 /share/init?surl= 形式被误剥首字符；公开分享按分享页是否含 shareid 判定；缺 bdstoken 自动补抓；转存 Referer 使用真实 surl；按（文件名, 大小）去重；分享目录与转存目录分页拉取。\n- 迅雷云盘：账号文件列表按 next_page_token 翻页；转存前按（文件名, 大小）复用，只补缺失项。\n- 百度 / 迅雷 HLS 清单与分片加入本地 /seg 白名单，按域名注入 Cookie 或安卓 UA；裸域与子域均可命中。\n- 管理台与独立网盘页按 provider 区分登录方式与未登录提示；补齐二维码缺失兜底与保存按钮文案。\n\n## 修复与回归\n- 修复独立网盘页内联脚本换行转义导致的整段 SyntaxError。\n- 新增百度 / 迅雷 HLS 改写与鉴权、百度 init surl、分享目录分页、同名不同大小去重、线路墙 Quick-LKG 与预绑定补轮等回归。\n- 全量 1684 项测试：36 项既有 portability 失败、0 errors、6 skipped；公开构建剥离 0 未授权，公开树 import app 115 routes。\n- 未触碰 v0.2.42 秒播、选线、竞速、清单与分片语义。",
+          "updated_at": "2026-12-05",
           "os_min_version": "1.2.0",
           "packages": {
             "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.1/fnmedia-ext-1.4.1-full.fpk",
-              "sha256": "d7cdd29f8b73b8d8d7c163c65b2c6228125bcd7ee0fcb00dfa8c18f7bcd351f2",
-              "size": 28188425
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.4/fnmedia-ext-1.4.4-full.fpk",
+              "sha256": "89d04c28571d0b196d171f7cca170cfbb2c1f35bcc5a54cc70a112ca34a12c08",
+              "size": 28845196
+            }
+          }
+        },
+        "1.4.3": {
+          "changelog": "## 1.4.3 — 2026-12-06\n\n### 网盘线路与四盘登录\n- 新增百度网盘 Cookie 登录（BDUSS/STOKEN）与迅雷云盘设备扫码登录，接入分享解析、子目录递归、转存、任务轮询与原画直链；管理台「网盘登录」新增两张卡。\n- Seedhub 四盘详情在原生 detail 为空时由 HTML 兜底，按夸克 / UC / 百度 / 迅雷生成线路；UC 改用 v2 分享详情、按 stoken 分组转存并递归子目录。\n- 夸克 / UC 已用生产登录态实测《你是电影》原画播放（Range 206，631MB / 4.39GB MKV）；百度 / 迅雷需登录后实测转存与播放。\n\n### 解析引擎\n- 移除 Guard 引擎内置测试源，所有 Guard 源必须来自订阅或手动导入 jar；新增 ≤64MB jar 上传、类名/ext 填写、ZIP/SHA-256 校验与内容寻址存储。\n- Guard 补齐 SQLite/AlertDialog/Signature/WebView JS 桥/CookieManager 等宿主垫片，订阅 jar 的初始化、登录与播放路径更完整；Seedhub 路径型 vid 不再抛 JSONException。\n- DRPY 规则下载支持 ghproxy 包裹地址，按 raw / jsDelivr / 镜像顺序回退；样本订阅的虎牙、斗鱼、儿童 3 个 JS 源已导入启用。\n- Python 蜘蛛源增加 Crypto/RSA/pyquery/requests 垫片，远程脚本经隔离子进程探测后登记。\n\n### 管理台\n- 资源站、Guard、DRPY、Python、T4、红果重归位；Guard/Python/DRPY 源显示来源、订阅地址与 jar 绑定，可隐藏/恢复/删除。\n- 全局使用自绘对话框替代原生 alert/confirm/prompt；换页、标题、卡片入场与导航动效统一，全部支持减少动效。\n- 换页移除原生 View Transitions：管理页整页快照实测阻塞合成约 4s，改为直接切换后切页耗时降到 30ms 级，保留标题/卡片动画。\n\n### 修复\n- 在线历史删除不再因 store 淘汰/重启/升级失效。\n- 红果伪 .m3u8（实为 MP4）按 Range 探测分流，避免 503 与更新门禁回滚。\n- 小雅长片 HLS 分片补 DISCONTINUITY，修复 Web 播放几秒后永久 loading。\n- 修复服务重启后首次播放偶发 Auth Failed、海报角标裁切丢失、搜索串行等待与线路墙固定线被竞速覆盖等问题。\n\n### 验收\n- 全量回归 1667 项：36 项为公开测试在私有源码树的既有 portability 失败（与基线一致，零新增），6 项跳过；v0.2.42 播放基线通过。\n- 公开源码剥离未授权 needle 0，公开副本 compileall 与 app 导入（115 路由）通过。\n- 未改变 v0.2.42 秒播、选线、竞速、清单与分片语义。",
+          "updated_at": "2026-12-05",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.3/fnmedia-ext-1.4.3-full.fpk",
+              "sha256": "f8ff4f39d58ab8e91cc4484db3fa2760e9db4844e12eae0b52374331067d9da5",
+              "size": 28835254
             }
           }
         }

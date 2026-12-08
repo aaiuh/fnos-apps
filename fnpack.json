@@ -76,9 +76,9 @@
       "categories": [
         "AI赋能"
       ],
-      "icon_url": "https://raw.githubusercontent.com/aaiuh/hindsight-fnos/main/Hindsight/ICON.PNG",
+      "icon_url": "https://raw.githubusercontent.com/aaiuh/hindsight-fnos/main/pkg/ICON_256.PNG",
       "preview_urls": [],
-      "readme_url": "https://raw.githubusercontent.com/aaiuh/hindsight-fnos/main/Hindsight/README.md",
+      "readme_url": "https://raw.githubusercontent.com/aaiuh/hindsight-fnos/main/pkg/README.md",
       "bug_report_url": "https://github.com/aaiuh/hindsight-fnos/issues",
       "maintainer": "aaiuh",
       "maintainer_url": "https://github.com/aaiuh",
@@ -89,164 +89,38 @@
       "is_docker": false,
       "releases": {
         "1.3.1-1": {
-          "changelog": "跟随上游 Hindsight 1.3.1-1。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
           "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-1/Hindsight-1.3.1-1-arm.fpk",
+              "sha256": "6eec0d1284ad617cfeedf75f652ef3510eda8ca23495309ffd8f37d699118eda",
+              "size": 75051
+            },
             "x86": {
               "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-1/Hindsight-1.3.1-1-x86.fpk",
-              "sha256": "83fcabca851da044725187b85c0e2191d87d77cdb96300c64e8617f5be1ea0ad",
-              "size": 72197
+              "sha256": "17f7052a3c86c504e38708540011402af284e630bff4ad960f4ca6ae42215351",
+              "size": 75037
             }
-          }
+          },
+          "updated_at": "2026-12-08",
+          "os_min_version": "1.2.1200",
+          "changelog": "跟随上游 Hindsight 1.3.1-1。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（依赖应用 nodejs_v24，安装时自动装好）；支持飞牛应用备份与恢复。架构：arm / x86。"
         },
         "1.3.1-2": {
-          "changelog": "跟随上游 Hindsight 1.3.1-2。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。",
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
           "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-2/Hindsight-1.3.1-2-arm.fpk",
+              "sha256": "5521ed53fb3b315048d40ab7d7310c2cf770602ae336dad9114ba9c75fadcbf1",
+              "size": 75096
+            },
             "x86": {
               "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-2/Hindsight-1.3.1-2-x86.fpk",
-              "sha256": "b9020f239ba328895a251559356bbfb75dc328149c5aebb837c7e69a5ad00702",
-              "size": 72434
-            }
-          }
-        },
-        "1.3.1-3": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-3/Hindsight-1.3.1-3-arm.fpk",
-              "sha256": "ed2f8fee1be68e93557c12e84d1e8e9c36b4c7a58e3cf8890c9f87e40cb7d74b",
-              "size": 72690
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-3/Hindsight-1.3.1-3-x86.fpk",
-              "sha256": "474cc1e62d75b34b5ac1ffb32b45d1d2e41e625b18432d27aacf1c1f9a77d199",
-              "size": 72983
+              "sha256": "4f9efa40eb6b95f73d7c2f7448b9feb4dfaa07c33a06e6922797e231b1159a1b",
+              "size": 75080
             }
           },
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-3。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
-        },
-        "1.3.1-4": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-4/Hindsight-1.3.1-4-arm.fpk",
-              "sha256": "f31de58172f154efea6f099cb71ff607e812d783858cd843310132e0aa767b34",
-              "size": 72659
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-4/Hindsight-1.3.1-4-x86.fpk",
-              "sha256": "3e13f00e87b718ebe0ccca583cd0087363657cfd7c6810fe38f571c97eb323dd",
-              "size": 72974
-            }
-          },
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-4。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
-        },
-        "1.3.1-5": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-5/Hindsight-1.3.1-5-arm.fpk",
-              "sha256": "8ff51f3b4f06ccb223e8b72d9a1a583f000d0b4fdec603f8dfe5b4b6078a7b02",
-              "size": 66135
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-5/Hindsight-1.3.1-5-x86.fpk",
-              "sha256": "f5a26c14a2f0c391ede2139e70ce9cdceb52c9fca02fab5bde11067f4f374015",
-              "size": 66131
-            }
-          },
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-5。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
-        },
-        "1.3.1-7": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-7/Hindsight-1.3.1-7-arm.fpk",
-              "sha256": "1b74a0c1bd03849092811116a0b5b076e5c2d357575d0abf2c812ca17d8cc2c7",
-              "size": 69218
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-7/Hindsight-1.3.1-7-x86.fpk",
-              "sha256": "f5de94a9663075ccf5e509c54925457163073088b981752f0054469714ec50b9",
-              "size": 69221
-            }
-          },
-          "updated_at": "2026-12-05",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-7。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
-        },
-        "1.3.1-8": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-8/Hindsight-1.3.1-8-arm.fpk",
-              "sha256": "556e1abe34d67dc860bae0ef8a9049127ffef50c6786008c132c6ac3e7e42453",
-              "size": 69337
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-8/Hindsight-1.3.1-8-x86.fpk",
-              "sha256": "cad6e55146a5438c477dc08fe0c305b938a044809773926370ac2ff61346eaeb",
-              "size": 69334
-            }
-          },
-          "updated_at": "2026-12-05",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-8。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
-        },
-        "1.3.1-10": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-10/Hindsight-1.3.1-10-arm.fpk",
-              "sha256": "6c9d29aa226dc2f9660c98ae8cc038e7be8cbf975e727fb2bf23a24257849fdb",
-              "size": 69327
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-10/Hindsight-1.3.1-10-x86.fpk",
-              "sha256": "386fcbc57a30ac0452ac2693f7dbfbf6c4acf271ddfc673e62938257f0b30e4b",
-              "size": 69325
-            }
-          },
-          "updated_at": "2026-12-05",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-10。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
-        },
-        "1.3.1-11": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-11/Hindsight-1.3.1-11-arm.fpk",
-              "sha256": "02a6bcc040f73030eab821eb4030433df71287cdc6138be2c80d15745736279b",
-              "size": 69820
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-11/Hindsight-1.3.1-11-x86.fpk",
-              "sha256": "3d4e148aec9cc53ae94d70fb044a777af5917fd74f0eaed593bae7d071a44e45",
-              "size": 69823
-            }
-          },
-          "updated_at": "2026-12-05",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-11。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
-        },
-        "1.3.1-12": {
-          "packages": {
-            "arm": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-12/Hindsight-1.3.1-12-arm.fpk",
-              "sha256": "50b44d6f0c0e42a8e4391a4e170ff4e04b6856eddada3b0d81e064c78f8c60c6",
-              "size": 69834
-            },
-            "x86": {
-              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.1-12/Hindsight-1.3.1-12-x86.fpk",
-              "sha256": "c6df49bd49ab206a2f1b831d3c3fea5b6abc1258e755ac5067637362d17559ab",
-              "size": 69834
-            }
-          },
-          "updated_at": "2026-12-05",
-          "os_min_version": "1.1.0",
-          "changelog": "跟随上游 Hindsight 1.3.1-12。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（需系统已装 Node.js 20 以上）；支持飞牛应用备份与恢复。架构：arm / x86。"
+          "updated_at": "2026-12-08",
+          "os_min_version": "1.2.1200",
+          "changelog": "跟随上游 Hindsight 1.3.1-2。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（依赖应用 nodejs_v24，安装时自动装好）；支持飞牛应用备份与恢复。架构：arm / x86。"
         }
       }
     },

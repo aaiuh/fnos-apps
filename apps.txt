@@ -35,3 +35,9 @@ iranee/fnos-hermes-agent!release https://raw.githubusercontent.com/iranee/fnos-h
 # 仓库根目录没有 fnpack.json，只发 Release，因此用 !release 直读 .fpk 资产（版本由资产名识别）；
 # 图标取自该仓库 packaging/fpk/app/ui/images/icon_256.png。
 yujian0815/fnmedia-ext!release https://raw.githubusercontent.com/yujian0815/fnmedia-ext/main/packaging/fpk/app/ui/images/icon_256.png 影音娱乐
+
+# aaiuh/hermes-agent-fnos：Nous 官方 Hermes Agent 1.0 正式版的飞牛原生封装。
+# 原生运行不依赖 Docker，appname=hermes-agent（与 iranee/fnos-hermes-agent 同名，
+# 两者互为替代，不要同时安装）。仓库根目录带 fnpack.json，元数据由该仓库自己维护；
+# 其 CI 每两天检查一次上游正式版，有新版自动出包并发布 Release。
+aaiuh/hermes-agent-fnos

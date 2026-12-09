@@ -262,7 +262,7 @@
     },
     "hermes-agent": {
       "display_name": "Hermes Agent",
-      "desc": "Hermes Agent 开源 AI Agent，支持多平台消息网关、内置学习循环、技能系统和 MCP 扩展。通过飞牛应用中心安装，使用官方 WebApp 对话与工具审批；重装时保留已有用户数据。<br/><br/><strong>核心能力：</strong><br/>• 多模型支持：OpenAI、Anthropic、Kimi、MiniMax 等<br/>• 消息平台：微信ClawBot、QQ Bot、飞书、WhatsApp、Telegram 等<br/>• 定时任务：自然语言描述的自动化调度<br/>• 持久记忆：跨会话学习和技能进化<br/>• MCP 扩展：连接 GitHub 等外部工具<br/>• 外部访问：设置页可打开开关，让局域网内的设备访问 WebApp 和远程网关（9120 端口）；默认关闭，仅开放端口，不含反向代理和 HTTPS<br/><br/><strong>免责声明：</strong><br/>本应用仅作为服务集成工具，不对 Hermes Agent 软件本身的安全性、稳定性作任何保证。使用过程中产生的所有风险由用户自行承担。",
+      "desc": "Hermes Agent 开源 AI Agent，1.0 正式版（Olympus）。飞牛原生封装，不依赖 Docker：应用管理面板负责模型、通讯渠道、服务与运行时，对话页内嵌上游官方 WebApp。<br/><br/><strong>核心能力：</strong><br/>• 多模型：OpenAI、Anthropic、Gemini、Kimi、MiniMax、本地模型等<br/>• 消息平台：微信、QQ、飞书、钉钉、Telegram、Discord、Slack、WhatsApp 等<br/>• 定时任务：自然语言描述的自动化调度<br/>• 持久记忆：跨会话学习和技能进化<br/>• MCP 扩展：连接 GitHub 等外部工具<br/>• 统一网关访问：复用飞牛登录态，无需单独开放端口，支持 WebSocket<br/><br/><strong>安装说明：</strong>首次启动会在应用数据目录自动下载并准备 Python 运行时与依赖（约 800 MB，需联网），进度显示在管理面板与日志中。安装包仅依赖飞牛官方 Node.js 运行时。x86_64 与 aarch64 通用同一个包。<br/><br/><strong>免责声明：</strong>本应用为 Hermes Agent 的飞牛原生封装，仅提供打包与集成，不对上游软件的安全性、稳定性作保证，使用风险由用户自行承担。",
       "platform": [
         "x86",
         "arm"
@@ -270,67 +270,33 @@
       "categories": [
         "AI赋能"
       ],
-      "icon_url": "https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main/ICON_256.PNG",
+      "icon_url": "https://raw.githubusercontent.com/aaiuh/hermes-agent-fnos/main/ICON_256.PNG",
       "preview_urls": [],
-      "readme_url": "https://raw.githubusercontent.com/iranee/fnos-hermes-agent/main/README.md",
-      "bug_report_url": "https://github.com/iranee/fnos-hermes-agent/issues",
+      "readme_url": "https://raw.githubusercontent.com/aaiuh/hermes-agent-fnos/main/README.md",
+      "bug_report_url": "https://github.com/aaiuh/hermes-agent-fnos/issues",
       "maintainer": "Nous Research",
-      "maintainer_url": "https://github.com/iranee",
-      "distributor": "bbis",
-      "distributor_url": "https://github.com/iranee",
+      "maintainer_url": "https://github.com/NousResearch/hermes-agent",
+      "distributor": "aaiuh",
+      "distributor_url": "https://github.com/aaiuh/hermes-agent-fnos",
       "run_as": "package",
       "install_type": "",
       "is_docker": false,
       "service_port": "",
       "releases": {
-        "0.23.6-14": {
-          "changelog": "- 修复全新安装后 Gateway 起不来、对话页打不开的问题。配置文件里 `gateway:` 这类只有键名没有值的写法，现在按没配置处理。\r\n- 窄窗口下鼠标移到左边缘，会话侧栏不再自己滑出，点「对话」才打开。\r\n- 一些细节优化。\r\n\r\n安装包：x86_64（Intel/AMD）与 ARM（aarch64）设备通用同一个包，两种包型均为 platform=all。\r\n\r\n- 完整版 `fnos-hermes-agent_v0.23.6-14_all.fpk`：内置 Hermes 内核 v0.23.6、WebApp、Dashboard 和 TUI，适用于首次安装、重装及升级。\r\n- 仅应用升级包 `fnos-hermes-agent_v0.23.6-14_upgrade_all.fpk`：仅排除 Hermes 源码，TUI、私有库、面板及其余资源完整保留；不设旧应用版本门槛，升级时保留设备上的现有内核。运行 Hermes 仍需可用的源码和运行环境，首次安装请选择完整版。\r\n\r\n运行环境在安装时联网下载。备份与恢复仅支持官方 Hermes 0.23.5 及以上；现有内核低于该版本时，请先到更新页升级内核。安装前请校验对应的 SHA256 文件。",
-          "updated_at": "2026-12-05",
-          "os_min_version": "1.1.0",
+        "1.0.0": {
+          "changelog": "## 首个正式版\n\n内置 Hermes Agent 1.0.0（Olympus）官方 WebApp 与控制面板。\n\n### 主要能力\n\n- **原生运行**：应用本体是 Node.js 面板进程，只用内置模块，无需 npm 安装；Python 运行时在应用数据目录内自举，不污染系统、不使用 root。\n- **对话页即官方 WebApp**：面板把请求反向代理到 Hermes Gateway，界面与上游一致。\n- **统一网关接入**：注册 `/app/hermes-agent`，复用飞牛登录态，HTTP 与 WebSocket 都能走，不需要额外开放端口。\n- **运行时按需准备**：安装包很小；首次打开应用时自动下载私有 CPython 3.14 与 uv，并按上游 `pyproject.toml` / `uv.lock` 在应用目录创建虚拟环境安装依赖（带 SHA256 校验，国内镜像优先）。\n- **双架构单包**：`platform=all`，x86_64 与 aarch64 通用。\n- **可维护**：面板提供运行状态、一键准备/重试运行时、Gateway 重启、日志查看。\n\n### 安装\n\n飞牛应用中心 → 应用 → 「从文件安装」→ 选择下方 `.fpk`。安装前请校验 SHA256。\n\n首次启动需联网下载 Python 运行时与依赖（约 800 MB）。",
+          "updated_at": "2026-12-09",
+          "os_min_version": "1.2.1200",
           "packages": {
             "x86": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.6-14/fnos-hermes-agent_v0.23.6-14_all.fpk",
-              "sha256": "bae8dbcb027b429cdc0b64100db9652d0c3265cd31e822f778915b642ea1602f",
-              "size": 119640160
+              "download_url": "https://github.com/aaiuh/hermes-agent-fnos/releases/download/v1.0.0/hermes-agent-1.0.0.fpk",
+              "sha256": "f48a48af7f8f11ace06ad76a98ea5fab21fae713692efea2b6113e510b7dbe97",
+              "size": 57943
             },
             "arm": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.6-14/fnos-hermes-agent_v0.23.6-14_all.fpk",
-              "sha256": "bae8dbcb027b429cdc0b64100db9652d0c3265cd31e822f778915b642ea1602f",
-              "size": 119640160
-            }
-          }
-        },
-        "0.23.6-10": {
-          "changelog": "- 内置官方 Hermes 0.23.6，同步更新 WebApp、Dashboard 和 TUI。\r\n- 热备份时遇到正在写入或刚被删除的文件，不再整份失败。变化的小文件会重读，消失的文件跳过并计数。\r\n- 普通备份期间服务照常运行，模型、通讯、代理、外部访问和服务按钮不再变灰，更新通道也可以切换。同时发起的备份、恢复、删除和内核修改仍会被拦下；备份中断后不再留下服务暂停。\r\n- 备份期间可以查看已有备份的内容。备份开始和结束会写入 Monitor 日志，结束时记录本次备份大小。\r\n- Gateway、Dashboard、WebApp 的默认端口 8642、9119、9120 被占用时，自动改用 28642、29119、29120 起的空闲端口，之后沿用上次成功的端口。\r\n- 换号后面板和 Monitor 日志会提示新端口，开了外部访问的设备请按面板显示的新地址连接。\r\n\r\n### 小屏幕设备上使用 WebApp 新主题版本\r\n\r\n- 点「新建会话」后，会话侧栏自动收起，不再盖住输入框。\r\n- 换过模型后，单击对话输入框就能输入，不用再双击。\r\n- 点「需要审批」跳转后，审批卡片不再被输入框盖住。\r\n- 智能体「打开屏幕」页不再提供「安装到主机」，这项安装会改动飞牛系统的软件包。\r\n- 内核带新外观时，模型菜单、附件菜单、对话框和文件栏已按手机屏幕适配。官方 0.23.6 没有新外观。\r\n\r\n- 改为直接热备份应用私有数据，不停止 Gateway；备份包含运行日志，仍排除源码、运行环境、缓存及内部保护文件。\r\n- Hermes 可通过 `hermes fnos-backup create --yes --keep N --wait` 创建备份、指定保留份数并等待结果，也可查询状态和列表。默认不删除旧备份；新备份校验成功后才清理可信普通备份，旧格式、保险及未知备份不清理。\r\n\r\n\r\n### 更新\r\n\r\n- 随包 fnos-cli 技能升级至 0.7.0。\r\n\r\n安装包：x86_64（Intel/AMD）与 ARM（aarch64）设备通用同一个包，两种包型均为 platform=all。\r\n\r\n- 完整版 `fnos-hermes-agent_v0.23.6-10_all.fpk`：内置 Hermes 内核 v0.23.6、WebApp、Dashboard 和 TUI，适用于首次安装、重装及升级。\r\n- 仅应用升级包 `fnos-hermes-agent_v0.23.6-10_upgrade_all.fpk`：仅排除 Hermes 源码，TUI、私有库、面板及其余资源完整保留；不设旧应用版本门槛，升级时保留设备上的现有内核。运行 Hermes 仍需可用的源码和运行环境，首次安装请选择完整版。\r\n\r\n运行环境在安装时联网下载。备份与恢复仅支持官方 Hermes 0.23.5 及以上；现有内核低于该版本时，请先到更新页升级内核。安装前请校验对应的 SHA256 文件。",
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.6-10/fnos-hermes-agent_v0.23.6-10_all.fpk",
-              "sha256": "e435115bfe7397f3bc8eb93ba109effbb2555fab97a5aebc6dffce0c1a963e39",
-              "size": 119639868
-            },
-            "arm": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.6-10/fnos-hermes-agent_v0.23.6-10_all.fpk",
-              "sha256": "e435115bfe7397f3bc8eb93ba109effbb2555fab97a5aebc6dffce0c1a963e39",
-              "size": 119639868
-            }
-          }
-        },
-        "0.23.5-02": {
-          "changelog": "### 备份与恢复\r\n\r\n- 改为直接热备份应用私有数据，不停止 Gateway；备份包含运行日志，仍排除源码、运行环境、缓存及内部保护文件。\r\n- Hermes 可通过 `hermes fnos-backup create --yes --keep N --wait` 创建备份、指定保留份数并等待结果，也可查询状态和列表。默认不删除旧备份；新备份校验成功后才清理可信普通备份，旧格式、保险及未知备份不清理。\r\n- 恢复先过滤源码和运行环境等保护内容，再保留当前数据库及保险备份；不同内核版本的备份会提示版本差异，恢复不切换内核，失败仍保持暂停。\r\n\r\n### 更新\r\n\r\n- 随包 fnos-cli 技能升级至 0.7.0。\r\n\r\n安装包：x86_64（Intel/AMD）与 ARM（aarch64）设备通用同一个包，两种包型均为 platform=all。\r\n\r\n- 完整版 `fnos-hermes-agent_v0.23.5-02_all.fpk`：内置 Hermes 内核 v0.23.5、WebApp、Dashboard 和 TUI，适用于首次安装、重装及升级。\r\n- 仅应用升级包 `fnos-hermes-agent_v0.23.5-02_upgrade_all.fpk`：仅排除 Hermes 源码，TUI、私有库、面板及其余资源完整保留；不设旧应用版本门槛，升级时保留设备上的现有内核。运行 Hermes 仍需可用的源码和运行环境，首次安装请选择完整版。\r\n\r\n运行环境在安装时联网下载。备份与恢复仅支持官方 Hermes 0.23.5；现有内核不是该版本时，请先到更新页升级内核。安装前请校验对应的 SHA256 文件。",
-          "updated_at": "2026-12-03",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.5-02/fnos-hermes-agent_v0.23.5-02_all.fpk",
-              "sha256": "d60690d9b487a55ea64bb4c5959d805f84d222537426dce6f54fc7736366dc6b",
-              "size": 118774227
-            },
-            "arm": {
-              "download_url": "https://github.com/iranee/fnos-hermes-agent/releases/download/v0.23.5-02/fnos-hermes-agent_v0.23.5-02_all.fpk",
-              "sha256": "d60690d9b487a55ea64bb4c5959d805f84d222537426dce6f54fc7736366dc6b",
-              "size": 118774227
+              "download_url": "https://github.com/aaiuh/hermes-agent-fnos/releases/download/v1.0.0/hermes-agent-1.0.0.fpk",
+              "sha256": "f48a48af7f8f11ace06ad76a98ea5fab21fae713692efea2b6113e510b7dbe97",
+              "size": 57943
             }
           }
         }

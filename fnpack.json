@@ -69,9 +69,10 @@
     },
     "Hindsight": {
       "display_name": "Hindsight 记忆库",
-      "desc": "Agent 长期记忆系统，原生运行于飞牛 fnOS，不依赖 Docker。内置 PostgreSQL 与向量检索，支持 onnx 语义嵌入与 flashrank 重排，提供 REST/MCP 接口与 Web 控制台。支持飞牛应用备份与恢复。管理界面需要系统已安装 Node.js 20 以上（不随包携带）。",
+      "desc": "社区适配版（非官方）。Agent 长期记忆系统，原生运行，不依赖 Docker。内置 PostgreSQL 与向量检索，支持 onnx 语义嵌入与 flashrank 重排，提供 REST/MCP 接口与 Web 控制台，支持飞牛应用备份与恢复。管理控制台依赖 Node.js（由应用中心自动安装 nodejs_v24）。",
       "platform": [
-        "x86"
+        "x86",
+        "arm"
       ],
       "categories": [
         "AI赋能"
@@ -138,6 +139,40 @@
           "updated_at": "2026-12-14",
           "os_min_version": "1.2.1200",
           "changelog": "跟随上游 Hindsight 1.3.2-1。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（依赖应用 nodejs_v24，安装时自动装好）；支持飞牛应用备份与恢复。架构：arm / x86。"
+        },
+        "1.3.2-2": {
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.2-2/Hindsight-1.3.2-2-arm.fpk",
+              "sha256": "49aee13b967b9d16ce56e7c3e7696985848b84b0c136443fc722aabd1d6b3393",
+              "size": 75524
+            },
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.2-2/Hindsight-1.3.2-2-x86.fpk",
+              "sha256": "ed222be46e237d0f969f1d2e91babd8ca0d45107f0326d6a1566bea8b21e39dc",
+              "size": 75491
+            }
+          },
+          "updated_at": "2026-12-15",
+          "os_min_version": "1.2.1200",
+          "changelog": "跟随上游 Hindsight 1.3.2-2。原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（依赖应用 nodejs_v24，安装时自动装好）；支持飞牛应用备份与恢复。架构：arm / x86。"
+        },
+        "1.3.2-3": {
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.2-3/Hindsight-1.3.2-3-arm.fpk",
+              "sha256": "b12ac15039fedbe7b9735f1de6e10d5a4644d5fc713774e2175012dd75dbc052",
+              "size": 735451452
+            },
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.2-3/Hindsight-1.3.2-3-x86.fpk",
+              "sha256": "9a9336008ca78cee91120ae73fce3d98a8d2c168e502ae2c344556a6415588d7",
+              "size": 754589336
+            }
+          },
+          "updated_at": "2026-12-15",
+          "os_min_version": "1.2.1200",
+          "changelog": "跟随上游 Hindsight 1.3.2-3。安装包自带运行时，安装全程不联网；原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（依赖应用 nodejs_v24，安装时自动装好）；支持飞牛应用备份与恢复。架构：arm / x86。"
         }
       }
     },
@@ -163,6 +198,30 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.36": {
+          "changelog": "# v1.4.36（覆盖 1.4.32 → 1.4.36）\n\n本次正式版覆盖以下本地迭代：起播分片预取优化、iOS relay 修复、线路墙按速度排序与并发测速、自更新卡死修复。播放策略仍遵循 v0.2.42 秒播基线。\n\n## 1.4.36 修复自更新卡在「等待脚本结果确认」（#160）\n- 升级脚本启动前先落盘 `work_dir`/`apply_result_path`/`install_started`/`update_unit`，消除停服竞态丢结果路径；\n- 看门狗对缺少 `install_started` 的旧状态用 `state.json` mtime 兜底计时；若当前版本已是目标版本则判定安装完成，否则明确报错可重试，不再永久卡 installing。\n\n## 1.4.35 线路墙按速度排序 + 有界并发补测速\n- 墙打开/缓存命中时，对缺少本片速度证据的廉价直放线并发探活（默认 8 并发、单片单飞、最多 24 条、单条 3 秒超时）；\n- 首墙最多等 0.5 秒，未测完的线后台补齐并使墙快照失效，下次请求自动按实测速度重排；不改选线/竞速/清单/分片。\n\n## 1.4.34 修复 iOS 整包 relay 首个请求偶发 503（#155）\n- relay 首个请求等待窗口放宽到 12 秒；ffmpeg 任务已失败退出时立即返回 502 并登记死亡状态。\n\n## 1.4.33 线路墙按实测速度排序、已有线路秒开\n- 已有本片实测证据的线路按吞吐 → 本片延迟 → 源级均值排序；后台补全时只要有 1 条可用线路且刷新已跑过 0.9s 立即返回（`partial=true`）。\n\n## 1.4.32 清单生成即预取首片 + 在跑去重\n- `main.m3u8` 生成时立刻后台预取首片，利用清单返回到首片请求之间的空窗；\n- 播放器请求正在预取中的同一片时最多等 1.2s 直接复用，避免重复回源；加密线按每片自己的 `dec/k/iv` 解密缓存；Range/网盘/非 GET 不缓存，异常不影响当前分片。",
+          "updated_at": "2026-12-16",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.36/fnmedia-ext-1.4.36-full.fpk",
+              "sha256": "35bd3e1e3c7a0eb5dd2ed6707445cd9dce99691857eb2aaab72c5b0188bff856",
+              "size": 30080373
+            }
+          }
+        },
+        "1.4.31": {
+          "changelog": "本次 Release 覆盖本地迭代 1.4.27 → 1.4.31（期间未单独发版）：\n· 1.4.27 详情页海报/横幅优先豆瓣与 TMDB\n· 1.4.28 海报墙失败兜底为片名海报见 + 回源限流\n· 1.4.29 TMDB 专用代理；豆瓣限流时元数据/封面自动改走 TMDB\n· 1.4.30 分片单步预取（#159）\n· 1.4.31 分片预取覆盖加密线，命中后继续接力\n\n# v1.4.31 分片预取覆盖加密线，命中后继续接力\n\n播放/选线/竞速/清单/分片与 v0.2.42 基线一致，未触碰播放策略；本版只是把 1.4.30 的分片预取扩展到加密线，并让命中也接力。\n\n- **加密线（`dec=1`）也预取**：1.4.30 对 AES-128 加密分片直接跳过，而多数资源站是加密线，导致那条线路上预取完全不生效。现在预取任务在后台把密文解密成明文 TS 再入缓存，播放器命中时拿到的就是可直接播放的 TS（首字节 0x47），解密仍在服务端原有逻辑内，客户端无感。\n- **命中后继续接力**：缓存命中时同样登记并预取下一片。此前只有回源才会启动预取，于是「命中、回源、命中、回源」交替，每隔一片仍要等源站；现在命中一次就把下一片接上，播放可以持续走内存。\n- **起播关键路径零改动**：预取依旧只在「当前分片回源成功之后」启动，首片首字节没有额外网络竞争；当前分片仍是原来的流式转发。\n- **边界不变**：Range/seek、网盘线、非 GET 一律不进预取与命中路径；缓存仍为 8 秒过期、单次取用、最多 6 条 / 24MB、并发 2（`FNM_SEG_PREFETCH_CONCURRENCY`），`FNM_SEG_PREFETCH=0` 可整体关闭；预取失败只吞异常。\n\n—— 实测（真实加密线，1.3MB/片）：首片 4.3s 回源，第 2、3 片命中预取 3–7ms；`tests/test_seg_prefetch.py` 17 条 + 播放/分片回归 64 条全过，`tests/test_playback_baseline_242.py` 全过。",
+          "updated_at": "2026-12-16",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.31/fnmedia-ext-1.4.31-full.fpk",
+              "sha256": "2d0e20c40869844e4cdc47ec98bdcfa75bcc1e481a0c6ead1a9f4a73c6f25317",
+              "size": 30061016
+            }
+          }
+        },
         "1.4.26": {
           "changelog": "- **豆瓣测试给出可诊断结论（#157）**：豆瓣被限流/软封禁时仍返回 200 + 空数组，旧实现把这种情况和真正的网络故障一律报成「豆瓣连接失败」。现在分别显示：接口可达但返回 0 条（限流，附耗时与已自动暂停的剩余秒数）、HTTP 状态码（如 403）、网络不可达（附异常摘要）；直连失败会用已配置的代理再试一次并标注走的是代理；豆瓣开关未启用时也会直接点明。\n- **suggest 被限流时自动改用移动检索接口（#157）**：subject_suggest 返回空数组即改用 m.douban.com 的 rexxar 检索（两套限流互不影响），命中后照常取详情/演员/剧照，封面与元数据不再整批回落。判定与真实取数走同一条路径，测试结果显示「已自动改用移动检索接口」。",
           "updated_at": "2026-12-15",
@@ -172,30 +231,6 @@
               "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.26/fnmedia-ext-1.4.26-full.fpk",
               "sha256": "af8474f527298527336c2d6391504928030dbea75aa4ef0c85d6bf909057b3b3",
               "size": 30046801
-            }
-          }
-        },
-        "1.4.25": {
-          "changelog": "- **更新卡死不动（#156）**：更新脚本被 kill/OOM 或 systemd-run 单元异常退出时不会写结果标记，管理页会永久停在「升级脚本已启动，等待执行结果确认…」。现在①状态轮询本身也跑看门狗——超过 600s 仍无结果且单元已退出（或超 1200s）即判失败并给出原因；②生成的升级脚本加了 trap EXIT，任何退出路径（含被 SIGTERM、set -u 报错）都会写 FAIL 标记，管理页显示明确错误而不是一直「请稍候」。",
-          "updated_at": "2026-12-15",
-          "os_min_version": "1.2.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.25/fnmedia-ext-1.4.25-full.fpk",
-              "sha256": "e945489f8abb1ae8ad767db883f4a2153dce9f86f89345fad0cf18fd7ec7b46d",
-              "size": 30043086
-            }
-          }
-        },
-        "1.4.24": {
-          "changelog": "## 1.4.24 — 2026-12-15（正式版：豆瓣限流熔断）\n\n- **豆瓣接口限流熔断（#147 续）**：豆瓣检索接口被限流时仍会返回 200 + 空数组，此前每刷一次页面就继续逐个请求，越撞越久。现在连续 8 次空结果即暂停 5 分钟再试——熔断期间不再发起请求，封面自动回落到源站图床或本地片名海报，命中一次就把计数清零。\n- 仍是后台补抓，不阻塞列表、详情与播放；豆瓣缓存与海报展示逻辑不变。\n- **分片连接复用 + 并行预热（#155）**：清单送出后立刻并行预热首片连接、并复用 keep-alive 连接，起播不再串行卡多次 TLS 握手，实测分片拉取从 2~7s 降到约 1s。",
-          "updated_at": "2026-12-15",
-          "os_min_version": "1.2.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.24/fnmedia-ext-1.4.24-full.fpk",
-              "sha256": "f49f26332779d9d063ee9ca5688c73efc94932cf9e8085bd360869f15379f5c4",
-              "size": 30041905
             }
           }
         }
@@ -390,66 +425,6 @@
               "download_url": "https://github.com/TencentCloud/Octop/releases/download/v1.0.3b9/Octop-fnos-native-arm64-1.0.3b9.fpk",
               "sha256": "eb06fe593a35cdae139f1b8a545f64ddb8c036f3f69f69459fdf74c6bfa3ea4b",
               "size": 286582504
-            }
-          }
-        }
-      }
-    },
-    "wildwork": {
-      "display_name": "Wild Work",
-      "desc": "wild-work 账号池代理（自封装版）。提供 OpenAI 兼容 API（/v1）与内置 Web 控制台，默认端口 7863。多渠道聚合，支持自动签到。状态数据保存在应用数据目录，登录凭据保存在应用配置目录。",
-      "platform": [
-        "x86"
-      ],
-      "categories": [
-        "AI赋能"
-      ],
-      "icon_url": "https://raw.githubusercontent.com/mickeyttsc/wild-work-fpk/main/template/ui/images/icon_256.png",
-      "preview_urls": [],
-      "readme_url": "https://raw.githubusercontent.com/mickeyttsc/wild-work-fpk/main/README.md",
-      "bug_report_url": "https://github.com/mickeyttsc/wild-work-fpk/issues",
-      "maintainer": "rockswang",
-      "maintainer_url": "https://github.com/mickeyttsc",
-      "distributor": "Mickey",
-      "distributor_url": "https://github.com/mickeyttsc",
-      "run_as": "package",
-      "install_type": "",
-      "is_docker": false,
-      "service_port": "7863",
-      "releases": {
-        "2.15.2-1": {
-          "changelog": "自动构建于上游 v2.15.2 (rockswang/wild-work releases)。下载 wildwork-2.15.2-1.fpk 在飞牛 fnOS 应用中心手动安装。",
-          "updated_at": "2026-12-10",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.15.2/wildwork-2.15.2-1.fpk",
-              "sha256": "07bfba6186f0bd5968775470f6c63b7002952f6ddf0c4e4cae8cbd8a1e48f233",
-              "size": 13199698
-            }
-          }
-        },
-        "2.15.1-1": {
-          "changelog": "自动构建于上游 v2.15.1 (rockswang/wild-work releases)。下载 wildwork-2.15.1-1.fpk 在飞牛 fnOS 应用中心手动安装。",
-          "updated_at": "2026-12-04",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.15.1/wildwork-2.15.1-1.fpk",
-              "sha256": "075a40092cc07c2386dc7048666c33bdf2c6af319c376d50d5925140dead6dad",
-              "size": 13158572
-            }
-          }
-        },
-        "2.15.0-1": {
-          "changelog": "自动构建于上游 v2.15.0 (rockswang/wild-work releases)。下载 wildwork-2.15.0-1.fpk 在飞牛 fnOS 应用中心手动安装。",
-          "updated_at": "2026-12-02",
-          "os_min_version": "1.1.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/mickeyttsc/wild-work-fpk/releases/download/v2.15.0/wildwork-2.15.0-1.fpk",
-              "sha256": "8c149916266f2205f3e9985ed2a7849f29147b9c9ce80f9d2e9af35e6b8d9139",
-              "size": 13162610
             }
           }
         }

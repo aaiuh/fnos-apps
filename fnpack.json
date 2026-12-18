@@ -302,11 +302,6 @@
               "download_url": "https://github.com/javycoder/fnos_music_ext/releases/download/v3.3.1/fnmusic-ext-3.3.1-0-prebuilt-amd64.fpk",
               "sha256": "46967785bf924170eb34819f2d50d8d92578fdf6fc4d8e4b0106c53b3a12dbf5",
               "size": 225232019
-            },
-            "arm": {
-              "download_url": "https://github.com/javycoder/fnos_music_ext/releases/download/v3.3.1/fnmusic-ext-3.3.1-0-prebuilt-arm64.fpk",
-              "sha256": "6644b139ff0bdf7e7910b15b641f960d5e76195432d5715a30825ad9c0d35232",
-              "size": 217363153
             }
           }
         }

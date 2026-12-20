@@ -173,6 +173,23 @@
           "updated_at": "2026-12-15",
           "os_min_version": "1.2.1200",
           "changelog": "跟随上游 Hindsight 1.3.2-3。安装包自带运行时，安装全程不联网；原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（依赖应用 nodejs_v24，安装时自动装好）；支持飞牛应用备份与恢复。架构：arm / x86。"
+        },
+        "1.3.3-1": {
+          "packages": {
+            "arm": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.3-1/Hindsight-1.3.3-1-arm.fpk",
+              "sha256": "e5aa4b6690c07f7091a774db01d4a3a8d49ea45718ca137a871c2515daff16bf",
+              "size": 736173491
+            },
+            "x86": {
+              "download_url": "https://github.com/aaiuh/hindsight-fnos/releases/download/v1.3.3-1/Hindsight-1.3.3-1-x86.fpk",
+              "sha256": "4faef80a4b4da91a1b2d2c8fe9e37db104419200078a833d9878efea18f6a5c2",
+              "size": 757776894
+            }
+          },
+          "updated_at": "2026-12-20",
+          "os_min_version": "1.2.1200",
+          "changelog": "跟随上游 Hindsight 1.3.3-1。安装包自带运行时，安装全程不联网；原生运行，不依赖 Docker；内置 PostgreSQL 与向量检索，onnx 语义嵌入 + flashrank 重排；含官方管理控制台（依赖应用 nodejs_v24，安装时自动装好）；支持飞牛应用备份与恢复。架构：arm / x86。"
         }
       }
     },

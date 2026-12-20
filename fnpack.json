@@ -198,39 +198,39 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
-        "1.4.61": {
-          "changelog": "## 安装与稳定性修复\n\n- **修复安装包未签名问题**：1.4.61 初始发布的 FPK 因打包环境使用旧版 fnpack 1.2.3 而没有写入开发者签名；现已改用支持开发者证书的 fnpack 1.3.3 重新签名发布，安装包内含 `META-INF/signature.json`、`checksums.json` 与 `developer.crt`，应用中心应识别为已验证的开发者签名包。\n- 修复通过 Moo 安装时，因「飞牛影视」依赖启动稍慢或安装任务耗时过长而失败、且看不到原始错误的问题（#168）：安装脚本会等待官方影视就绪（默认最多 30 秒），把各阶段耗时与失败原因写入 fnmedia-app.log 并提交到安装任务日志；在线依赖兜底增加总预算，超时只降级不阻断。\n- 修复重启或自更新后线路墙丢卡、需要重新搜索数秒才补齐的问题；修复线路墙旧缓存卡片点击后提示固定线路失效的问题。\n- 修复订阅刷新遇到网关超时时管理页报 JSON 解析错误的问题；修复自更新完成后状态卡在「升级中」的问题。\n- 修复 Web 起播重复等待、空响应误判、分片预取超时导致重复拉取的问题。\n\n### 从 1.4.46 升级还包含\n\n- 海报、线路墙与起播全链路提速：线路墙和海报缓存命中明显加快（支持 ETag/304）；列表页首屏海报有界预热。\n- 线路墙最多预热 4 张直放卡清单与首片；自动起播优先复用已在本机验证的同集同线清单；复播缓存命中仍预取首片；单线冷墙先出墙、后台补齐。\n- 详情/线路墙最多 2 条直放候选首片预取，首片预取等待超时立即流式回源；自动竞速、手动选线、固定线路、历史记录与 iOS 显式线路语义不变。\n- 管理台订阅刷新改为后台任务并支持轮询；Guard 极速起播整合版；播放期搜索自动降优先。\n\n请下载 fnmedia-ext-1.4.61.fpk。带 -full 的文件供旧客户端自动升级，内容相同。Guard 原生引擎仍按需独立安装。",
-          "updated_at": "2026-12-19",
+        "1.4.66": {
+          "changelog": "",
+          "updated_at": "2026-12-20",
           "os_min_version": "1.2.0",
           "packages": {
             "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.61/fnmedia-ext-1.4.61-full.fpk",
-              "sha256": "6022403d7a7a57846667a6598feb0b681ac3cc5ce1ab73e3c2ddc7b96e8d455c",
-              "size": 28545991
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.66/fnmedia-ext-1.4.66-full.fpk",
+              "sha256": "d00b474f07020d43b590824c0546aa8f69ca3a428406546bcfd1b6c8d8491b4b",
+              "size": 30184808
             }
           }
         },
-        "1.4.46": {
-          "changelog": "## 线路墙和起播提速\n\n- 首次打开影片时，匹配到足够的线路就先展示。慢源继续在后台补齐，已有常规线路时减少等待。\n- 自动选线复用本次请求中已经验证的点播清单，减少重复请求。保留原有选线和竞速规则。\n\n### 从 1.4.36 升级还包含\n\n- 优先测速已知快源，缩短海报等待，小雅预检移到后台。\n- 修复 iOS 起播和续播时首个分段请求过早返回 503，以及部分 TS 分片在浏览器播放报错的问题。\n- 回收空闲 Guard JVM，优化内存峰值处理。更新红果内核，修复一键修复只重启旧内核的问题。\n\n请下载 fnmedia-ext-1.4.46.fpk。带 -full 的文件供旧客户端自动升级，内容相同。Guard 原生引擎仍按需独立安装。",
-          "updated_at": "2026-12-17",
+        "1.4.65": {
+          "changelog": "## 1.4.65 — 2026-12-20（修复清缓存后搜索空/详情与历史封面退回紫色占位，#173）\n\n修复清理缓存或客户端签名失效后在线搜索整包被上游错误码挡掉、以及图床不可达时详情/线路卡/历史封面只显示紫色「在线影视」占位的问题（issue #173）：\n\n- **在线搜索结果不再被上游错误信封丢弃**：`search/list` 并行等待官方库转发与在线聚合；当客户端清理缓存后签名失效，官方库会返回 `code=5000 / invalid sign`，但 `data` 中已经合入了可用的在线检索结果。现只要在线结果非空，就把外层 `code/msg` 归一化为成功并记录日志，客户端不再因错误码丢弃整包；在线结果为空时仍保留上游原始错误，不掩盖真实故障。\n- **详情页/线路卡/历史卡海报携带片名兜底**：`inject.detail_item` 的 `posters/backdrops`、`episode_list` 集卡、历史/继续观看横幅以及线路墙/海量库/网盘卡片的海报 token 均改为带片名与年份；源图床失败或无封面时，海报代理直接本地渲染片名 JPEG，不再退回 728 字节的紫色「在线影视 fnmedia-ext」占位图。只有 URL 的旧 token 与无片名场景保持原有兜底。\n- 新增/更新回归：上游错误码 + 在线结果非空/为空的信封契约、详情/历史/线路卡标题 token、无封面仅片名 token 与 `?crop=16x9` 横幅参数。",
+          "updated_at": "2026-12-20",
           "os_min_version": "1.2.0",
           "packages": {
             "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.46/fnmedia-ext-1.4.46-full.fpk",
-              "sha256": "9c02ee451045b9e7ed0c843352fa9db87fe5595045bf2fef0b40ad34f31a7a8d",
-              "size": 30098941
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.65/fnmedia-ext-1.4.65-full.fpk",
+              "sha256": "afaa9d7ed69535252641cc8eb6c6dd06ff807cba24b4fd90eea9b7cb7e0f9a31",
+              "size": 30179253
             }
           }
         },
-        "1.4.36": {
-          "changelog": "# v1.4.36（覆盖 1.4.32 → 1.4.36）\n\n本次正式版覆盖以下本地迭代：起播分片预取优化、iOS relay 修复、线路墙按速度排序与并发测速、自更新卡死修复。播放策略仍遵循 v0.2.42 秒播基线。\n\n## 1.4.36 修复自更新卡在「等待脚本结果确认」（#160）\n- 升级脚本启动前先落盘 `work_dir`/`apply_result_path`/`install_started`/`update_unit`，消除停服竞态丢结果路径；\n- 看门狗对缺少 `install_started` 的旧状态用 `state.json` mtime 兜底计时；若当前版本已是目标版本则判定安装完成，否则明确报错可重试，不再永久卡 installing。\n\n## 1.4.35 线路墙按速度排序 + 有界并发补测速\n- 墙打开/缓存命中时，对缺少本片速度证据的廉价直放线并发探活（默认 8 并发、单片单飞、最多 24 条、单条 3 秒超时）；\n- 首墙最多等 0.5 秒，未测完的线后台补齐并使墙快照失效，下次请求自动按实测速度重排；不改选线/竞速/清单/分片。\n\n## 1.4.34 修复 iOS 整包 relay 首个请求偶发 503（#155）\n- relay 首个请求等待窗口放宽到 12 秒；ffmpeg 任务已失败退出时立即返回 502 并登记死亡状态。\n\n## 1.4.33 线路墙按实测速度排序、已有线路秒开\n- 已有本片实测证据的线路按吞吐 → 本片延迟 → 源级均值排序；后台补全时只要有 1 条可用线路且刷新已跑过 0.9s 立即返回（`partial=true`）。\n\n## 1.4.32 清单生成即预取首片 + 在跑去重\n- `main.m3u8` 生成时立刻后台预取首片，利用清单返回到首片请求之间的空窗；\n- 播放器请求正在预取中的同一片时最多等 1.2s 直接复用，避免重复回源；加密线按每片自己的 `dec/k/iv` 解密缓存；Range/网盘/非 GET 不缓存，异常不影响当前分片。",
-          "updated_at": "2026-12-16",
+        "1.4.64": {
+          "changelog": "",
+          "updated_at": "2026-12-20",
           "os_min_version": "1.2.0",
           "packages": {
             "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.36/fnmedia-ext-1.4.36-full.fpk",
-              "sha256": "35bd3e1e3c7a0eb5dd2ed6707445cd9dce99691857eb2aaab72c5b0188bff856",
-              "size": 30080373
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.64/fnmedia-ext-1.4.64-full.fpk",
+              "sha256": "b3fc428f1b8a5d9ecb56c1c24db759fa1a0a8cf015249d399f5b5634852191af",
+              "size": 30177830
             }
           }
         }

@@ -215,6 +215,30 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "1.4.95": {
+          "changelog": "## 修复\n\n- iOS/飞牛播放器播放部分普通 CMS 线路（如 ❤百度 `dbm3u8`）时，`media/range` 302 后 relay 返回 502 `remux_failed`，而 Web 端可正常播放。\n- 根因：上游 HLS 分片 URL 伪装为 `.jpeg`（实际为 JPEG 头 + MPEG-TS），ffmpeg 的 HLS 解复用器默认按扩展名白名单拒绝 `.jpeg` 分片；Web 端走插件分片代理不受该限制。\n- 修复：iOS relay 与 ffprobe 对 HLS 输入关闭 `extension_picky` 扩展名校验（仅 HLS 目标；MP4/红果直出 MP4 不传该 HLS 选项），并回退 1.4.94 无效的普通 CMS Referer 重试。\n- 不改变播放选线、竞速、清单与分片策略。\n\n## 验证\n\n- 全量测试 `3062 passed, 53 skipped, 15 warnings, 503 subtests passed`。\n- 未触碰播放选线/竞速/清单策略；仅修复 iOS relay/ffprobe 的 HLS 输入扩展名校验。",
+          "updated_at": "2026-12-23",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.95/fnmedia-ext-1.4.95-full.fpk",
+              "sha256": "a1b22aa27cb184b99ac1239bca1fa31886114dcbac818d6e47f976764b82550d",
+              "size": 30299707
+            }
+          }
+        },
+        "1.4.94": {
+          "changelog": "## 1.4.94\n- 修复 iOS relay 对普通 CMS 带 Referer 直链（如 ❤百度/dbm3u8）在 ffmpeg 启动失败时 502 的问题：带 headers 重试一次。\n- 新增回归测试；不改变默认无 Referer 兼容策略及播放选线/竞速/清单语义。",
+          "updated_at": "2026-12-23",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.94/fnmedia-ext-1.4.94-full.fpk",
+              "sha256": "d78591656c9b6d4690281c784a8ce06261b02f65b8894f89a9b6e737ce91dec2",
+              "size": 30300130
+            }
+          }
+        },
         "1.4.93": {
           "changelog": "## 1.4.93 — 2026-12-23\n\n### 新版 iOS App 红果/源视频 HTTP Error：首次播放元数据先等真实时长与大小\n\n- Issue #143：飞牛播放器 1.38.5（新 bundle `com.trim.app.ios`）在红果短剧(Web容器) 等线路收到 206 后立即报 HTTP Error。首次 `stream/list` 时 relay 刚在后台启动，插件先下发 5400 秒 / 约 2.7GB 的兜底元数据（详情页显示 1 小时 30 分钟 / 2.51GB），而实际文件仅 38–49MB、77–141 秒，约 0.2 秒后真实值才就绪。\n- 修复：iOS relay 先启动后台任务，并在最多 2 秒内等待真实时长（ffprobe 或已就绪清单）后再生成 duration、file.size、wrapper MKV 与 .mkv 路径；超时仍按原逻辑兜底，不阻塞播放。\n- 修复：`parse_user_agent` 支持新版 App bundle `com.trim.app.ios`，不再把主进程 UA 误判为 Android。\n- 不改变播放选线、竞速、清单与分片语义。",
           "updated_at": "2026-12-23",
@@ -224,30 +248,6 @@
               "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.93/fnmedia-ext-1.4.93-full.fpk",
               "sha256": "8fabf979b411d7bc6b8b8329fdb9a346b22e9b55e2ce1be89de4f5f57f3153ca",
               "size": 30298598
-            }
-          }
-        },
-        "1.4.92": {
-          "changelog": "## v1.4.92 — 弹幕按展示集号匹配，修复综艺/多季剧串集\n\n修复综艺、多季剧弹幕按播放列表内部序号匹配导致串集的问题（Issue #151）。\n\n- 根因：展示集号「第3期上」（或「第 11 季 第 2 集 第20261208期」）与播放列表内部序号 E25 不一致，弹幕只按内部序号选集与缓存，「第3期上」会串到「第6期加更」。\n- 修复：字幕轨、字幕 GUID、ASS 缓存与弹幕匹配统一使用展示集标题解析出的真实集号；支持 `第N集/期/话`，并区分上/下、加更、先导、抢先、超前、纯享、会员、番外等分段；旧字幕 GUID/缓存保持兼容。\n- 弹幕全局偏移仍为管理后台 `danmaku_sub_offset`；播放中实时偏移、手动重新匹配不在本版范围。\n- 未改动播放选线、竞速、清单与分片策略。",
-          "updated_at": "2026-12-23",
-          "os_min_version": "1.2.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.92/fnmedia-ext-1.4.92-full.fpk",
-              "sha256": "b56343586acbfab29eaa8bebeef254dbe1e89600884243e9656afaf79aba853f",
-              "size": 30296526
-            }
-          }
-        },
-        "1.4.91": {
-          "changelog": "## v1.4.91 — 红果详情空 data：自动轮换设备身份并重试\n\n修复红果线路（Web 容器）播放部分剧集时 302 后报 HTTP Error 的问题。\n\n- 根因：旧 `device_id` 被上游静默风控，详情接口恒返回空 data，检索仍正常；内核只在错误文案明确提示 device_id 时轮换，导致该软拦截持续存在，所有剧集详情报 502、播放失败。\n- 修复：内置红果内核升级 `1.4.2+fnmedia.1`，单剧/批量详情连续空 data 重试无效后自动轮换本地 `device_id` 并立即重试，新身份持久化到 `apikeys.json`（60s 冷却，环境变量/配置显式指定身份不轮换）。\n- 未改动任何播放选线、竞速、清单或分片策略。",
-          "updated_at": "2026-12-23",
-          "os_min_version": "1.2.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v1.4.91/fnmedia-ext-1.4.91-full.fpk",
-              "sha256": "3a4f87f16874ba49c6a12c809e9229fedcee2eb360103faf95d5ae882515e1f4",
-              "size": 30293806
             }
           }
         }
@@ -276,6 +276,23 @@
       "is_docker": false,
       "service_port": "",
       "releases": {
+        "3.4.2": {
+          "changelog": "本版本为正式版本。\n\n### 新增\n- 洛雪播放策略的「已激活源尝试顺序」支持点击源名展开其支持的平台，拖动或用「上移/下移」调整平台显示顺序；搜索结果按该顺序显示各平台的结果，对全部洛雪源生效，不受自动切换开关影响。（#181）\n- 大模型「单次请求超时」上限由 60 秒放宽到 180 秒（默认仍为 60 秒），模型响应慢时可按需调大，「大模型测试」同步等待完整结果；单次超时调大后，每日推荐中大模型层的可用时间自动按「单次超时 + 60 秒搜歌余量」抬高，不再被默认 120 秒的构建总预算提前截断。（#182）\n\n### 修复\n- 收藏自动绑定等不到官方入库时不再空等：歌曲落盘约 15 秒后官方仍未收录，用当前登录用户的身份请求官方补扫一次（未配置自定义扫描接口时，`FNMUSIC_BIND_SCAN_FALLBACK=false` 关闭）。等待收录的收藏在列表里按收藏时间与官方收藏混排，新收藏排在最前，不再每页重复；自愈重试改为轮转，队头几条一直绑不上时后面的条目也会轮到，盘上没有文件的条目不再占用名额，等待超时的条目按间隔逐次加长重试。（#180）\n- 公共曲库模式下，一首歌落库后只刷新触发下载的用户自己的收藏登录态，其他用户沿用各自登记时的登录态，不会再用别人的账号去收藏或移除收藏。\n- 等待官方入库的补扫不再受绑定等待时长影响：等待上限设置得较短时，也会在等待过半时补扫；补扫前读取默认曲库信息不再阻塞其他请求。收藏时间无法解析的条目不影响其余收藏的排序。\n- 洛雪平台顺序调整后，已收录的平台回到原来的位置；脚本里新声明、还没写进顺序的平台只排到相邻位置，不再挤走别的平台。洛雪服务不可用或音源尚未声明平台时，管理页给出对应提示。（#181）\n- 管理页等待宿主接口超时时提示稍后重试，不再误报为接口不支持；「大模型测试」的页面等待留足余量。\n- 管理页「扫描管理员」登录被拒时给出官方返回的 HTTP 状态或业务码，便于区分密码错误与接口异常。\n\n### 安装与维护\n- 三种安装包的区别见 [我该选择哪一个安装包？](https://github.com/javycoder/fnos_music_ext/blob/main/docs/INSTALL.md#which-fpk)。\n- 升级后原有配置保留，不需要重新登录或重新配置音源。洛雪平台顺序在管理页「洛雪播放策略 → 已激活源尝试顺序」里调整；大模型「单次请求超时」在「大模型推荐 → 高级」里，默认 60 秒，模型响应慢时再按需调大。\n- 等待官方入库的自动补扫默认开启，不需要额外设置；已配置自定义扫描接口时行为不变。",
+          "updated_at": "2026-12-23",
+          "os_min_version": "1.2.0",
+          "packages": {
+            "x86": {
+              "download_url": "https://github.com/javycoder/fnos_music_ext/releases/download/v3.4.2/fnmusic-ext-3.4.2-0-prebuilt-amd64.fpk",
+              "sha256": "f9839e78d908d72805791c35338fffdabed30325ee05421c938d7c6188c1392e",
+              "size": 225135535
+            },
+            "arm": {
+              "download_url": "https://github.com/javycoder/fnos_music_ext/releases/download/v3.4.2/fnmusic-ext-3.4.2-0-prebuilt-arm64.fpk",
+              "sha256": "032511ecc8eb71eca35cb0e13605c8f2c2a9baf8e9ab811ab2c1323b5bcc11b2",
+              "size": 217393497
+            }
+          }
+        },
         "3.4.1": {
           "changelog": "本版本为正式版本。\n\n### 修复\n- 在 `musicdl` 或洛雪主音源下向公共歌单加入网易内容时，自动开启「网易歌单常驻」并在公共歌单区联动显示控制开关，避免后台添加后音乐首页不显示。（#179）\n- 管理页「扫描管理员」输入框增加防浏览器自动填充与独立脏状态跟踪；常规保存不误提交孤立用户名，点击清除按钮会同时清空用户名与已保存密码，避免被账号密码配对校验拦截。（#177）\n- 代理端向官方 `/user/me` 探测登录状态时按目标路径重签 `authx` 请求头，歌手歌曲与专辑接口兼容 `size=-1` 全量分页参数与 `artistId` 别名，并为在线歌曲与专辑补齐非空歌手、专辑名称、时间戳及官方字段骨架，提升 iOS/Android 客户端兼容性。（#175）",
           "updated_at": "2026-12-17",
@@ -307,23 +324,6 @@
               "download_url": "https://github.com/javycoder/fnos_music_ext/releases/download/v3.4.0/fnmusic-ext-3.4.0-1-prebuilt-arm64.fpk",
               "sha256": "73fdde90ac29c0d684c0fde66d7a0ff8650283fc943e02c710f8dc8ef0291fb7",
               "size": 217236683
-            }
-          }
-        },
-        "3.3.1": {
-          "changelog": "本版本为正式版本。\n\n### 修复\n- 修复安装或升级时，FastAPI 与 OpenTelemetry API 版本不兼容导致健康检查返回 500、安装超时回滚的问题。（#163）",
-          "updated_at": "2026-12-05",
-          "os_min_version": "1.2.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/javycoder/fnos_music_ext/releases/download/v3.3.1/fnmusic-ext-3.3.1-0-prebuilt-amd64.fpk",
-              "sha256": "46967785bf924170eb34819f2d50d8d92578fdf6fc4d8e4b0106c53b3a12dbf5",
-              "size": 225232019
-            },
-            "arm": {
-              "download_url": "https://github.com/javycoder/fnos_music_ext/releases/download/v3.3.1/fnmusic-ext-3.3.1-0-prebuilt-arm64.fpk",
-              "sha256": "6644b139ff0bdf7e7910b15b641f960d5e76195432d5715a30825ad9c0d35232",
-              "size": 217363153
             }
           }
         }

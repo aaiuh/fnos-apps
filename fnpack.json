@@ -210,42 +210,6 @@
         }
       }
     },
-    "fnmedia-ext": {
-      "display_name": "飞牛影视在线扩展",
-      "desc": "飞牛影视第三方在线资源扩展：零侵入可逆接管官方影视入口，支持原生搜索聚合、豆瓣热门榜单四库与资源站海量分类四库（电影/剧集/动漫/综艺，无限滚动、点开即播）、m3u8/mp4 代理播放、多线路切换、噪音过滤、播放记录与智能续播，内置应用内管理页。",
-      "platform": [
-        "x86"
-      ],
-      "categories": [
-        "影音娱乐"
-      ],
-      "icon_url": "https://raw.githubusercontent.com/yujian0815/fnmedia-ext/main/packaging/fpk/app/ui/images/icon_256.png",
-      "preview_urls": [],
-      "readme_url": "https://raw.githubusercontent.com/yujian0815/fnmedia-ext/main/README.md",
-      "bug_report_url": "https://github.com/yujian0815/fnmedia-ext/issues",
-      "maintainer": "yujian0815",
-      "maintainer_url": "https://github.com/yujian0815",
-      "distributor": "yujian0815",
-      "distributor_url": "https://github.com/yujian0815",
-      "run_as": "package",
-      "install_type": "",
-      "is_docker": false,
-      "service_port": "",
-      "releases": {
-        "2.0.0": {
-          "changelog": "# fnmedia-ext 2.0.0 · 在原生搜索里，直接说出你想看什么\n\n这是 fnmedia-ext 的首个 2.0 正式版。核心是一次面向「找片」体验的升级：**AI 找片进入飞牛影视原生搜索，懂片帝解析引擎随插件内置。**\n\n## 重磅功能：AI 找片\n\n- 在飞牛影视搜索框直接输入一整句描述，例如：\n  - `找一部高分恐怖片`\n  - `主角穿越或重生逆袭的爽感短剧`\n  - `找一部高智商悬疑反转电影`\n- 描述型查询自动调用懂片帝语义召回，片名类查询仍走原来的全源聚合搜索。\n- 管理台新增独立「懂片帝」页：官方账号登录 / Cookie 导入 / 退出、访客与账号额度、AI 找片、独立媒体库开关。\n- 结果卡片直接显示 **`懂片帝线路 · 短剧 · 共 N 集`**（电影为 1 集），并可点击 **「播放懂片帝线路」** 直接打开播放页，不再先绕到泛线路墙。\n- 懂片帝自动生成独立媒体库 **`📡懂片帝`**，单独列出；源优先级 90，线路墙优先展示懂片帝线路。\n- 懂片帝最小解析引擎已随插件包内置，在进程内启动，不再依赖外部 `hongguo-engine`；源地址自动迁移且保留源 ID、独立库与优先级；全新安装自动登记。\n- 额度透明：访客每日约 50 万词元（AI 找片最低按 1 万词元计，约 50 次/天估算）；目录/片名搜索不扣 AI 词元；官方账号注册登录后使用官方账号额度并实时显示。密码不落盘，仅保存会话 Cookie。\n\n## 仓库介绍页\n\nREADME 整体重写：新增 2.0 主题横幅、AI 找片章节、六类痛点对照、两种使用方式、账号与免费额度、内置引擎说明、15 页管理台架构，以及 AI 找片相关的隐私与限制说明。\n\n## 升级提示\n\n- 建议升级前备份安装目录的 `state/`。\n- 若此前在外部引擎登录过懂片帝官方账号，升级后请在管理台「懂片帝」页重新登录一次；懂片帝独立库 `📡懂片帝` 会自动保留或生成。\n- 本次不改动既有播放基线（v0.2.42）与选集/续播链路；其他引擎源（T4、DRPY 等）继续由原有运行时处理。\n\n## 下载\n\n- 安装包：`fnmedia-ext-2.0.0.fpk`（`-full.fpk` 为同字节兼容别名）\n- 手动安装：fnOS 应用中心 → 手动安装 FPK；依赖官方「影视 (trim.media)」\n\n完整逐项更新见仓库 `CHANGELOG.md` 的 `v2.0.0` 段落。",
-          "updated_at": "2026-12-30",
-          "os_min_version": "1.2.0",
-          "packages": {
-            "x86": {
-              "download_url": "https://github.com/yujian0815/fnmedia-ext/releases/download/v2.0.0/fnmedia-ext-2.0.0-full.fpk",
-              "sha256": "442099017c62bf7e1855046367ad1244f4041260882e080a3c96c735c955d9e4",
-              "size": 30737187
-            }
-          }
-        }
-      }
-    },
     "fnmusic-ext": {
       "display_name": "fnMusic 音源扩展",
       "desc": "飞牛音乐第三方音源扩展：零侵入接管官方音乐入口，提供 musicdl 聚合、网易云、洛雪自定义源在线搜索播放，内置管理页（音源切换/扫码登录/平台选择/边听边存）。",
